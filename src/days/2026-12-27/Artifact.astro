@@ -1,0 +1,2914 @@
+---
+import ShellTheme from "../../components/ShellTheme.astro";
+import "@fontsource/press-start-2p/latin-400.css";
+import "@fontsource-variable/jetbrains-mono";
+
+const windowFlakes = [
+  { left: "10%", delay: "-1s", duration: "6.5s" },
+  { left: "26%", delay: "-3.2s", duration: "8s" },
+  { left: "46%", delay: "-2s", duration: "7.2s" },
+  { left: "66%", delay: "-4.5s", duration: "6.8s" },
+  { left: "84%", delay: "-0.8s", duration: "7.8s" },
+];
+
+const adventDoors = [
+  { n: 14, note: "Door 14: Empty bell-shaped plastic mold." },
+  { n: 3, note: "Door 3: Completely hollow. Faint cocoa smell." },
+  { n: 21, note: "Door 21: Empty star mold. Someone ate this on the 19th." },
+  { n: 8, note: "Door 8: Just a tiny flake of silver foil." },
+  { n: 17, note: "Door 17: Hollow snowman imprint. Zero chocolate." },
+  { n: 1, note: "Door 1: Torn wide open weeks ago." },
+  { n: 11, note: "Door 11: Empty pine-tree cavity." },
+  {
+    n: 24,
+    note: "Door 24: Double-sized empty cavity. Didn't even leave crumbs.",
+  },
+  {
+    n: 6,
+    note: "Door 6: Just a faint St. Nicholas boot imprint in the plastic.",
+  },
+  { n: 19, note: "Door 19: Empty. Flap was bent all the way back." },
+  { n: 4, note: "Door 4: Empty candle shape. Dusty." },
+  { n: 15, note: "Door 15: Nothing left but optimism." },
+  { n: 22, note: "Door 22: Empty angel mold." },
+  { n: 9, note: "Door 9: Empty. A single crumb escaped." },
+  { n: 2, note: "Door 2: Long gone." },
+  { n: 13, note: "Door 13: Empty comet cavity." },
+  { n: 20, note: "Door 20: Completely raided." },
+  { n: 7, note: "Door 7: Empty crescent moon mold." },
+  { n: 16, note: "Door 16: Empty. Whoever opened this was thorough." },
+  { n: 5, note: "Door 5: Hollow mitten shape." },
+  { n: 23, note: "Door 23: Empty. Barely survived until the 22nd." },
+  { n: 10, note: "Door 10: Empty gift-box mold. Ironic." },
+  { n: 18, note: "Door 18: Empty stocking imprint." },
+  { n: 12, note: "Door 12: Empty half-way mark." },
+];
+---
+
+<ShellTheme
+  bg="#120f17"
+  text="#f5ebd6"
+  muted="#bcae98"
+  border="#3e3347"
+  link="#ffd882"
+  linkHover="#fff7e0"
+  pillBg="rgba(22, 18, 29, 0.94)"
+/>
+
+<div class="room-page" data-delayed-santa data-js="false">
+  <div class="room-shell">
+    <header class="room-header">
+      <div class="title-block">
+        <h1 id="page-title">Delayed Santa</h1>
+        <p class="subtitle">2026-12-27 · Three days late. He just left.</p>
+      </div>
+
+      <div class="room-controls" role="region" aria-label="Room controls">
+        <span class="progress-badge" id="unwrap-counter">
+          <span data-counter-num>0</span> / 4 gifts
+        </span>
+        <button
+          type="button"
+          class="ctrl-btn"
+          id="sound-toggle"
+          aria-pressed="false"
+        >
+          Sound: Off
+        </button>
+        <button type="button" class="ctrl-btn" id="rewrap-all" disabled>
+          Re-wrap
+        </button>
+      </div>
+    </header>
+
+    <noscript>
+      <p class="noscript-note">
+        JavaScript is off, so all four late gifts and Santa’s delivery slip are
+        laid out open below. Enable JavaScript to unwrap the boxes, open door
+        27, light the sparkler, and stamp the receipt.
+      </p>
+    </noscript>
+
+    <!-- COZY DEC 27 LIVING ROOM AFTERMATH -->
+    <section
+      class="living-room"
+      aria-label="Cozy living room on December 27 night after Santa hurried out"
+      data-gluhwein="false"
+      data-forgiven="false"
+    >
+      <div class="room-wall">
+        <!-- Crooked handwritten note taped to the mantel -->
+        <p class="mantel-note" id="mantel-note">
+          “Sorry I’m 3 days late. Most shops were closed. — S.”
+        </p>
+
+        <div class="room-canvas">
+          <!-- Falling snow masked strictly inside the pixel window -->
+          <div class="window-snow-mask" aria-hidden="true">
+            {
+              windowFlakes.map((flake) => (
+                <span
+                  class="w-flake"
+                  style={`left:${flake.left};animation-delay:${flake.delay};animation-duration:${flake.duration};`}
+                />
+              ))
+            }
+          </div>
+
+          <!-- Subtle warm firelight halo over the hearth -->
+          <div class="hearth-glow" aria-hidden="true"></div>
+
+          <svg
+            class="room-svg"
+            viewBox="0 0 320 120"
+            width="640"
+            height="240"
+            role="img"
+            aria-label="Cozy pixel-art living room on December 27 night after Santa left: snow falls past a tiny departing sleigh outside the window, a wall calendar reads DEC 27, warm embers glow in a brick fireplace with snowy bootprints on the hearthstone, a stool holds a half-eaten stale cookie, and a slightly tired Christmas tree drops pine needles onto the floorboards."
+            shape-rendering="crispEdges"
+          >
+            <!-- Warm dark paneled wall -->
+            <rect width="320" height="106" fill="#1e1928"></rect>
+            <rect x="0" y="0" width="320" height="6" fill="#16121f"></rect>
+            <rect x="20" y="6" width="2" height="92" fill="#241e30"></rect>
+            <rect x="44" y="6" width="2" height="92" fill="#241e30"></rect>
+            <rect x="68" y="6" width="2" height="92" fill="#241e30"></rect>
+            <rect x="92" y="6" width="2" height="92" fill="#241e30"></rect>
+            <rect x="116" y="6" width="2" height="92" fill="#241e30"></rect>
+            <rect x="140" y="6" width="2" height="92" fill="#241e30"></rect>
+            <rect x="164" y="6" width="2" height="92" fill="#241e30"></rect>
+            <rect x="188" y="6" width="2" height="92" fill="#241e30"></rect>
+            <rect x="212" y="6" width="2" height="92" fill="#241e30"></rect>
+            <rect x="236" y="6" width="2" height="92" fill="#241e30"></rect>
+            <rect x="260" y="6" width="2" height="92" fill="#241e30"></rect>
+            <rect x="284" y="6" width="2" height="92" fill="#241e30"></rect>
+            <rect x="308" y="6" width="2" height="92" fill="#241e30"></rect>
+
+            <!-- Wainscoting & upper floorboards -->
+            <rect x="0" y="96" width="320" height="10" fill="#2b202b"></rect>
+            <rect x="0" y="96" width="320" height="2" fill="#3e3040"></rect>
+            <rect x="0" y="106" width="320" height="14" fill="#3a2720"></rect>
+            <rect x="0" y="113" width="320" height="1" fill="#2c1d18"></rect>
+
+            <!-- NIGHT WINDOW (left wall: x 18..76, y 14..64) -->
+            <rect x="14" y="11" width="66" height="58" fill="#43302c"></rect>
+            <rect x="18" y="15" width="58" height="50" fill="#0d1832"></rect>
+            <!-- Crescent moon & stars -->
+            <rect x="61" y="20" width="7" height="9" fill="#ffe194"></rect>
+            <rect x="64" y="21" width="5" height="7" fill="#0d1832"></rect>
+            <rect x="24" y="22" width="2" height="2" fill="#dce7ff"></rect>
+            <rect x="40" y="25" width="2" height="2" fill="#ffd882"></rect>
+            <rect x="29" y="42" width="2" height="2" fill="#a9c0f0"></rect>
+            <rect x="52" y="37" width="2" height="2" fill="#dce7ff"></rect>
+            <!-- Tiny pixel sleigh departing in the night sky -->
+            <g class="sleigh-silhouette">
+              <rect x="34" y="30" width="6" height="3" fill="#c73939"></rect>
+              <rect x="33" y="33" width="8" height="1" fill="#ffd882"></rect>
+              <rect x="42" y="31" width="3" height="2" fill="#9c7a5b"></rect>
+              <rect x="46" y="30" width="3" height="2" fill="#9c7a5b"></rect>
+              <rect x="49" y="30" width="1" height="1" fill="#ff5555"></rect>
+            </g>
+            <!-- Snowy sill outside -->
+            <rect x="18" y="59" width="58" height="6" fill="#dce6f8"></rect>
+            <rect x="22" y="57" width="16" height="2" fill="#f3f7ff"></rect>
+            <rect x="50" y="57" width="20" height="2" fill="#f3f7ff"></rect>
+            <!-- Window panes -->
+            <rect x="46" y="15" width="2" height="50" fill="#43302c"></rect>
+            <rect x="18" y="39" width="58" height="2" fill="#43302c"></rect>
+            <rect x="11" y="68" width="72" height="4" fill="#594038"></rect>
+
+            <!-- WALL CALENDAR: DEC 27 -->
+            <rect x="91" y="17" width="28" height="34" fill="#130f1a"></rect>
+            <rect x="90" y="16" width="28" height="34" fill="#f5edd9"></rect>
+            <rect x="90" y="16" width="28" height="9" fill="#c73939"></rect>
+            <rect x="96" y="14" width="2" height="4" fill="#c8c2ba"></rect>
+            <rect x="110" y="14" width="2" height="4" fill="#c8c2ba"></rect>
+            <!-- Tiny pixel "DEC" -->
+            <rect x="95" y="18" width="2" height="5" fill="#fff7e6"></rect>
+            <rect x="97" y="18" width="2" height="1" fill="#fff7e6"></rect>
+            <rect x="97" y="22" width="2" height="1" fill="#fff7e6"></rect>
+            <rect x="99" y="19" width="1" height="3" fill="#fff7e6"></rect>
+            <rect x="102" y="18" width="4" height="1" fill="#fff7e6"></rect>
+            <rect x="102" y="18" width="2" height="5" fill="#fff7e6"></rect>
+            <rect x="104" y="20" width="2" height="1" fill="#fff7e6"></rect>
+            <rect x="102" y="22" width="4" height="1" fill="#fff7e6"></rect>
+            <rect x="108" y="18" width="4" height="1" fill="#fff7e6"></rect>
+            <rect x="108" y="19" width="2" height="3" fill="#fff7e6"></rect>
+            <rect x="108" y="22" width="4" height="1" fill="#fff7e6"></rect>
+            <!-- Big pixel "27" -->
+            <rect x="94" y="30" width="8" height="2" fill="#1f1b2b"></rect>
+            <rect x="100" y="32" width="2" height="4" fill="#1f1b2b"></rect>
+            <rect x="94" y="36" width="8" height="2" fill="#1f1b2b"></rect>
+            <rect x="94" y="38" width="2" height="4" fill="#1f1b2b"></rect>
+            <rect x="94" y="42" width="8" height="2" fill="#1f1b2b"></rect>
+            <rect x="106" y="30" width="8" height="2" fill="#c73939"></rect>
+            <rect x="112" y="32" width="2" height="3" fill="#c73939"></rect>
+            <rect x="110" y="35" width="2" height="3" fill="#c73939"></rect>
+            <rect x="108" y="38" width="2" height="6" fill="#c73939"></rect>
+            <rect x="114" y="46" width="4" height="4" fill="#dfd3ba"></rect>
+
+            <!-- SIDE STOOL: Stale cookie + milk -> turns into steaming Glühwein mug when claimed! -->
+            <rect x="86" y="92" width="28" height="4" fill="#5e4033"></rect>
+            <rect x="89" y="96" width="3" height="14" fill="#493127"></rect>
+            <rect x="108" y="96" width="3" height="14" fill="#493127"></rect>
+
+            <g class="stool-stale">
+              <!-- Plate with one polite bite taken out of stale cookie -->
+              <rect x="89" y="90" width="12" height="2" fill="#ded7cc"></rect>
+              <rect x="91" y="88" width="5" height="2" fill="#b37b42"></rect>
+              <rect x="92" y="88" width="1" height="1" fill="#4e2f18"></rect>
+              <rect x="97" y="89" width="1" height="1" fill="#b37b42"></rect>
+              <rect x="99" y="89" width="1" height="1" fill="#b37b42"></rect>
+              <!-- Half-empty cold milk -->
+              <rect
+                x="104"
+                y="84"
+                width="6"
+                height="8"
+                fill="#9fb6c9"
+                opacity="0.6"></rect>
+              <rect x="105" y="88" width="4" height="4" fill="#f3f5f8"></rect>
+            </g>
+
+            <g class="stool-gluhwein">
+              <!-- Warm steaming Glühwein mug -->
+              <rect x="93" y="83" width="10" height="9" fill="#b53338"></rect>
+              <rect x="103" y="85" width="3" height="5" fill="#b53338"></rect>
+              <rect x="103" y="86" width="2" height="3" fill="#1e1928"></rect>
+              <rect x="94" y="84" width="8" height="2" fill="#6b1a23"></rect>
+              <rect x="95" y="87" width="6" height="2" fill="#ffd882"></rect>
+              <!-- Gentle pixel steam -->
+              <rect
+                x="95"
+                y="78"
+                width="2"
+                height="3"
+                fill="#f3e9d8"
+                opacity="0.7"></rect>
+              <rect
+                x="99"
+                y="76"
+                width="2"
+                height="4"
+                fill="#f3e9d8"
+                opacity="0.55"></rect>
+            </g>
+
+            <!-- BRICK FIREPLACE (center) -->
+            <rect x="132" y="0" width="72" height="106" fill="#6b322e"></rect>
+            <rect x="136" y="6" width="13" height="5" fill="#7f3d37"></rect>
+            <rect x="153" y="6" width="13" height="5" fill="#7f3d37"></rect>
+            <rect x="170" y="6" width="13" height="5" fill="#7f3d37"></rect>
+            <rect x="187" y="6" width="13" height="5" fill="#7f3d37"></rect>
+            <rect x="142" y="16" width="13" height="5" fill="#7f3d37"></rect>
+            <rect x="159" y="16" width="13" height="5" fill="#7f3d37"></rect>
+            <rect x="176" y="16" width="13" height="5" fill="#7f3d37"></rect>
+            <rect x="136" y="26" width="13" height="5" fill="#7f3d37"></rect>
+            <rect x="154" y="26" width="13" height="5" fill="#7f3d37"></rect>
+            <rect x="172" y="26" width="13" height="5" fill="#7f3d37"></rect>
+            <rect x="136" y="62" width="10" height="5" fill="#7f3d37"></rect>
+            <rect x="190" y="62" width="10" height="5" fill="#7f3d37"></rect>
+            <rect x="138" y="76" width="8" height="5" fill="#7f3d37"></rect>
+            <rect x="190" y="76" width="8" height="5" fill="#7f3d37"></rect>
+            <rect x="136" y="90" width="10" height="5" fill="#7f3d37"></rect>
+            <rect x="190" y="90" width="10" height="5" fill="#7f3d37"></rect>
+            <!-- Mantel shelf -->
+            <rect x="125" y="42" width="86" height="6" fill="#4e3328"></rect>
+            <rect x="125" y="42" width="86" height="2" fill="#6d4939"></rect>
+            <!-- Hanging stocking (slightly askew) -->
+            <rect x="131" y="48" width="8" height="14" fill="#c73939"></rect>
+            <rect x="130" y="48" width="10" height="4" fill="#f4ecd8"></rect>
+            <rect x="128" y="59" width="11" height="5" fill="#c73939"></rect>
+            <!-- Melted Dec 27 candle stub on mantel -->
+            <rect x="194" y="34" width="5" height="8" fill="#f3e8d2"></rect>
+            <rect x="195" y="30" width="3" height="4" fill="#ffbe4f"></rect>
+            <rect x="196" y="31" width="1" height="2" fill="#fff6cf"></rect>
+            <!-- Fireplace opening & warm glowing embers -->
+            <rect x="148" y="58" width="40" height="48" fill="#17111a"></rect>
+            <rect x="155" y="97" width="26" height="5" fill="#42261e"></rect>
+            <rect x="157" y="94" width="22" height="4" fill="#d45526"></rect>
+            <rect x="160" y="89" width="16" height="6" fill="#f79634"></rect>
+            <rect x="164" y="91" width="8" height="4" fill="#ffe17d"></rect>
+            <!-- Hearth stone -->
+            <rect x="128" y="104" width="80" height="6" fill="#5b5461"></rect>
+            <rect x="128" y="104" width="80" height="2" fill="#756d7c"></rect>
+
+            <!-- SNOWY / SOOTY SANTA BOOTPRINTS ON THE HEARTH & FLOOR! -->
+            <g aria-hidden="true">
+              <!-- Left bootprint on hearthstone -->
+              <rect
+                x="154"
+                y="106"
+                width="6"
+                height="3"
+                fill="#dce6f8"
+                opacity="0.82"></rect>
+              <rect
+                x="161"
+                y="107"
+                width="3"
+                height="2"
+                fill="#dce6f8"
+                opacity="0.7"></rect>
+              <!-- Right bootprint stepping onto floorboards -->
+              <rect
+                x="174"
+                y="108"
+                width="6"
+                height="3"
+                fill="#dce6f8"
+                opacity="0.78"></rect>
+              <rect
+                x="181"
+                y="109"
+                width="3"
+                height="2"
+                fill="#dce6f8"
+                opacity="0.65"></rect>
+              <!-- Stray soot/snow specks -->
+              <rect
+                x="166"
+                y="112"
+                width="2"
+                height="1"
+                fill="#c7d5ec"
+                opacity="0.55"></rect>
+              <rect
+                x="189"
+                y="111"
+                width="2"
+                height="1"
+                fill="#c7d5ec"
+                opacity="0.5"></rect>
+            </g>
+
+            <!-- SLIGHTLY TIRED DEC 27 CHRISTMAS TREE (right side) -->
+            <rect x="252" y="103" width="18" height="5" fill="#7c2f2f"></rect>
+            <rect x="258" y="95" width="6" height="10" fill="#523525"></rect>
+            <rect x="230" y="82" width="62" height="14" fill="#1d4d3a"></rect>
+            <rect x="235" y="68" width="52" height="15" fill="#225b44"></rect>
+            <rect x="241" y="54" width="42" height="15" fill="#27694e"></rect>
+            <rect x="247" y="40" width="30" height="15" fill="#2c7557"></rect>
+            <rect x="253" y="28" width="18" height="13" fill="#328362"></rect>
+            <rect x="258" y="21" width="9" height="8" fill="#328362"></rect>
+            <!-- Slightly crooked gold star -->
+            <rect x="261" y="14" width="6" height="6" fill="#ffd873"></rect>
+            <rect x="263" y="12" width="3" height="2" fill="#fff2ba"></rect>
+            <rect x="266" y="16" width="3" height="2" fill="#ffd873"></rect>
+            <!-- Fairy lights & ornaments -->
+            <rect x="255" y="34" width="3" height="3" fill="#ffd873"></rect>
+            <rect x="265" y="44" width="3" height="3" fill="#e65050"></rect>
+            <rect x="249" y="50" width="3" height="3" fill="#9fd6ff"></rect>
+            <rect x="260" y="60" width="3" height="3" fill="#ffd873"></rect>
+            <rect x="274" y="62" width="3" height="3" fill="#e65050"></rect>
+            <rect x="243" y="74" width="3" height="3" fill="#ffd873"></rect>
+            <rect x="256" y="78" width="3" height="3" fill="#9fd6ff"></rect>
+            <rect x="272" y="76" width="3" height="3" fill="#ffd873"></rect>
+            <rect x="238" y="88" width="3" height="3" fill="#e65050"></rect>
+            <rect x="280" y="88" width="3" height="3" fill="#ffd873"></rect>
+            <!-- Fallen Dec 27 pine needles -->
+            <rect x="226" y="109" width="4" height="1" fill="#2d6b50"></rect>
+            <rect x="235" y="112" width="3" height="1" fill="#245740"></rect>
+            <rect x="244" y="110" width="4" height="1" fill="#2d6b50"></rect>
+            <rect x="272" y="110" width="4" height="1" fill="#2d6b50"></rect>
+            <rect x="282" y="112" width="3" height="1" fill="#245740"></rect>
+            <rect x="289" y="109" width="4" height="1" fill="#2d6b50"></rect>
+          </svg>
+        </div>
+      </div>
+
+      <!-- SEAMLESS WOVEN RUG HOLDING 4 WRAPPED PRESENTS + 1 UNWRAPPED DELIVERY SLIP -->
+      <div class="rug-floor">
+        <div class="woven-rug">
+          <div
+            class="gift-pile"
+            role="list"
+            aria-label="Four late gifts and a delivery slip left on the rug"
+          >
+            <!-- Gift 1: Tall crimson box -> -70% Clearance Chocolate Santa -->
+            <div class="pile-slot" role="listitem">
+              <button
+                type="button"
+                class="pile-box box-tall theme-crimson"
+                data-gift-btn="chocolate"
+                data-unwrapped="false"
+                data-selected="false"
+                aria-expanded="false"
+                aria-controls="gift-panel-chocolate"
+              >
+                <span class="spark-burst" aria-hidden="true">
+                  <span></span><span></span><span></span><span></span>
+                </span>
+                <span class="box-tissue" aria-hidden="true">
+                  <span class="tissue-peak p1"></span>
+                  <span class="tissue-peak p2"></span>
+                  <span class="tissue-peak p3"></span>
+                </span>
+                <span class="box-lid" aria-hidden="true">
+                  <span class="box-bow"></span>
+                </span>
+                <span class="box-body" aria-hidden="true">
+                  <span class="rib-v"></span>
+                  <span class="rib-h"></span>
+                </span>
+                <span class="paper-tag">To: You</span>
+              </button>
+            </div>
+
+            <!-- Gift 2: Flat wide pine parcel -> Pre-Opened Advent Calendar (+ Door 27) -->
+            <div class="pile-slot" role="listitem">
+              <button
+                type="button"
+                class="pile-box box-flat theme-pine"
+                data-gift-btn="advent"
+                data-unwrapped="false"
+                data-selected="false"
+                aria-expanded="false"
+                aria-controls="gift-panel-advent"
+              >
+                <span class="spark-burst" aria-hidden="true">
+                  <span></span><span></span><span></span><span></span>
+                </span>
+                <span class="box-tissue" aria-hidden="true">
+                  <span class="tissue-peak p1"></span>
+                  <span class="tissue-peak p2"></span>
+                  <span class="tissue-peak p3"></span>
+                </span>
+                <span class="box-lid" aria-hidden="true">
+                  <span class="box-bow"></span>
+                </span>
+                <span class="box-body" aria-hidden="true">
+                  <span class="rib-v"></span>
+                  <span class="rib-h"></span>
+                </span>
+                <span class="paper-tag">Sorry</span>
+              </button>
+            </div>
+
+            <!-- Gift 3: Slim midnight-teal tube box -> Silvester Wunderkerze -->
+            <div class="pile-slot" role="listitem">
+              <button
+                type="button"
+                class="pile-box box-slim theme-teal"
+                data-gift-btn="sparkler"
+                data-unwrapped="false"
+                data-selected="false"
+                aria-expanded="false"
+                aria-controls="gift-panel-sparkler"
+              >
+                <span class="spark-burst" aria-hidden="true">
+                  <span></span><span></span><span></span><span></span>
+                </span>
+                <span class="box-tissue" aria-hidden="true">
+                  <span class="tissue-peak p1"></span>
+                  <span class="tissue-peak p2"></span>
+                  <span class="tissue-peak p3"></span>
+                </span>
+                <span class="box-lid" aria-hidden="true">
+                  <span class="box-bow"></span>
+                </span>
+                <span class="box-body" aria-hidden="true">
+                  <span class="rib-v"></span>
+                  <span class="rib-h"></span>
+                </span>
+                <span class="paper-tag">Use by Dec 31</span>
+              </button>
+            </div>
+
+            <!-- Gift 4: Compact plum parcel -> Unreturned Weihnachtsmarkt Mug -->
+            <div class="pile-slot" role="listitem">
+              <button
+                type="button"
+                class="pile-box box-cube theme-plum"
+                data-gift-btn="mug"
+                data-unwrapped="false"
+                data-selected="false"
+                aria-expanded="false"
+                aria-controls="gift-panel-mug"
+              >
+                <span class="spark-burst" aria-hidden="true">
+                  <span></span><span></span><span></span><span></span>
+                </span>
+                <span class="box-tissue" aria-hidden="true">
+                  <span class="tissue-peak p1"></span>
+                  <span class="tissue-peak p2"></span>
+                  <span class="tissue-peak p3"></span>
+                </span>
+                <span class="box-lid" aria-hidden="true">
+                  <span class="box-bow"></span>
+                </span>
+                <span class="box-body" aria-hidden="true">
+                  <span class="rib-v"></span>
+                  <span class="rib-h"></span>
+                </span>
+                <span class="paper-tag">Fragile</span>
+              </button>
+            </div>
+
+            <!-- UNWRAPPED POSTAL DELIVERY SLIP sitting beside the gifts (NOT wrapped in a bow!) -->
+            <div class="pile-slot" role="listitem">
+              <button
+                type="button"
+                class="slip-card-btn"
+                data-slip-btn
+                data-selected="false"
+                data-forgiven="false"
+                aria-expanded="false"
+                aria-controls="gift-panel-slip"
+              >
+                <span class="mini-slip-paper" aria-hidden="true">
+                  <span class="mini-slip-head">NORTH POLE</span>
+                  <span class="mini-slip-line"></span>
+                  <span class="mini-slip-line short"></span>
+                  <span class="mini-slip-stamp">OK</span>
+                </span>
+                <span class="paper-tag slip-tag">Delivery slip</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SINGLE FOCUSED FIRESIDE TRAY -->
+    <section class="fireside-tray" aria-label="Gift inspection tray" data-tray>
+      <div class="tray-empty" id="tray-empty">
+        <p>
+          Snowy bootprints on the hearth, one polite bite out of Thursday’s
+          cookie, and four last-minute parcels left on the rug. Pick one to pull
+          the ribbon.
+        </p>
+      </div>
+
+      <!-- GIFT 1: -70% Clearance Chocolate Santa -->
+      <article
+        class="tray-item"
+        id="gift-panel-chocolate"
+        data-gift-panel="chocolate"
+      >
+        <div class="tray-visual">
+          <div class="choco-stage" data-choco-stage data-bites="0">
+            <svg
+              class="choco-svg"
+              viewBox="0 0 64 78"
+              width="96"
+              height="117"
+              aria-hidden="true"
+              shape-rendering="crispEdges"
+            >
+              <!-- Foil / Chocolate Santa silhouette -->
+              <!-- Top hat & pom (bite 1 removes top!) -->
+              <g class="choco-top">
+                <rect x="26" y="4" width="12" height="5" fill="#d93838"></rect>
+                <rect x="22" y="9" width="20" height="7" fill="#d93838"></rect>
+                <rect x="38" y="4" width="6" height="6" fill="#f5efe0"></rect>
+                <rect x="20" y="16" width="24" height="5" fill="#f5efe0"></rect>
+              </g>
+              <!-- Head & beard (bite 2 removes head!) -->
+              <g class="choco-head">
+                <rect x="22" y="21" width="20" height="10" fill="#f4c7a4"
+                ></rect>
+                <rect x="26" y="24" width="2" height="2" fill="#1e1824"></rect>
+                <rect x="36" y="24" width="2" height="2" fill="#1e1824"></rect>
+                <rect x="20" y="29" width="24" height="10" fill="#f5efe0"
+                ></rect>
+              </g>
+              <!-- Torso with dented shoulder & bright orange -70% clearance sticker (bite 3 removes torso!) -->
+              <g class="choco-body">
+                <rect x="16" y="39" width="32" height="24" fill="#c93232"
+                ></rect>
+                <!-- Dent crease on foil shoulder -->
+                <rect x="16" y="41" width="5" height="6" fill="#9a2323"></rect>
+                <rect x="21" y="43" width="3" height="4" fill="#a82828"></rect>
+                <!-- Belt -->
+                <rect x="16" y="55" width="32" height="4" fill="#1d1826"></rect>
+                <rect x="28" y="54" width="8" height="6" fill="#ffd873"></rect>
+                <!-- Bright orange clearance sticker "-70%" -->
+                <rect x="24" y="41" width="22" height="11" fill="#ff7b24"
+                ></rect>
+                <rect x="26" y="45" width="3" height="2" fill="#1a1210"></rect>
+                <rect x="30" y="43" width="5" height="2" fill="#1a1210"></rect>
+                <rect x="33" y="45" width="2" height="5" fill="#1a1210"></rect>
+                <rect x="37" y="43" width="5" height="7" fill="#1a1210"></rect>
+                <rect x="39" y="45" width="1" height="3" fill="#ff7b24"></rect>
+              </g>
+              <!-- Foil base & hollow chocolate crumbs (always stays at bottom) -->
+              <g class="choco-base">
+                <rect x="18" y="63" width="28" height="9" fill="#59321e"></rect>
+                <rect x="16" y="69" width="32" height="5" fill="#d93838"></rect>
+                <rect x="22" y="65" width="6" height="4" fill="#734128"></rect>
+                <rect x="36" y="66" width="5" height="3" fill="#422414"></rect>
+              </g>
+            </svg>
+            <span class="price-pill">−70% · 0,59 €</span>
+          </div>
+        </div>
+
+        <div class="tray-content">
+          <h2>Clearance Chocolate Santa</h2>
+          <p class="tray-copy" id="choco-caption">
+            Slightly dented shoulder, bright orange −70% sticker slapped over
+            his coat. Pulled from the bin right next to the first Easter
+            bunnies.
+          </p>
+          <div class="tray-actions">
+            <button type="button" class="action-btn" id="bite-choco-btn">
+              Peel foil &amp; take a bite
+            </button>
+            <span class="tray-stat" id="choco-stat"
+              >Whole (slightly dented)</span
+            >
+          </div>
+        </div>
+      </article>
+
+      <!-- GIFT 2: Pre-Opened Advent Calendar + Taped-on Door 27 -->
+      <article
+        class="tray-item"
+        id="gift-panel-advent"
+        data-gift-panel="advent"
+      >
+        <div class="tray-content tray-content-full">
+          <div class="advent-head-row">
+            <h2>Second-Hand Advent Calendar</h2>
+            <span class="advent-year-tag">2026 · USED</span>
+          </div>
+
+          <div class="advent-calendar" data-advent-board data-door27="closed">
+            <div class="advent-banner" aria-hidden="true">
+              <span>★ ADVENTSKALENDER ★</span>
+              <span class="advent-banner-sub">1–24 EMPTY · +27</span>
+            </div>
+
+            <div class="advent-body">
+              <div
+                class="advent-grid"
+                role="group"
+                aria-label="Pre-opened Advent calendar doors 1 through 24"
+              >
+                {
+                  adventDoors.map((door) => (
+                    <button
+                      type="button"
+                      class="door-empty-btn"
+                      data-empty-door={door.n}
+                      data-door-note={door.note}
+                      aria-label={`Door ${door.n}, already empty`}
+                    >
+                      <span class="door-cavity" aria-hidden="true" />
+                      <span class="door-flap" aria-hidden="true">
+                        {door.n}
+                      </span>
+                    </button>
+                  ))
+                }
+              </div>
+
+              <div class="door27-slot">
+                <button
+                  type="button"
+                  class="door27-btn"
+                  id="door27-btn"
+                  data-primary-control
+                  aria-pressed="false"
+                  aria-describedby="door27-label"
+                  aria-label="Door 27, taped on by Santa — peel open"
+                >
+                  <span class="tape-strip tape-top" aria-hidden="true"></span>
+                  <span class="tape-strip tape-side" aria-hidden="true"></span>
+
+                  <span class="door27-cavity" aria-hidden="true">
+                    <svg
+                      class="spekulatius-svg"
+                      viewBox="0 0 36 28"
+                      width="54"
+                      height="42"
+                      shape-rendering="crispEdges"
+                    >
+                      <!-- Scalloped spiced Spekulatius biscuit -->
+                      <rect x="4" y="4" width="28" height="20" fill="#a8632d"
+                      ></rect>
+                      <rect x="2" y="6" width="32" height="16" fill="#a8632d"
+                      ></rect>
+                      <rect x="6" y="2" width="24" height="24" fill="#b86f34"
+                      ></rect>
+                      <rect x="8" y="6" width="20" height="16" fill="#945322"
+                      ></rect>
+                      <!-- Embossed motif -->
+                      <rect x="16" y="8" width="4" height="12" fill="#cf8646"
+                      ></rect>
+                      <rect x="12" y="12" width="12" height="4" fill="#cf8646"
+                      ></rect>
+                      <rect x="14" y="10" width="2" height="2" fill="#e6a360"
+                      ></rect>
+                      <rect x="20" y="10" width="2" height="2" fill="#e6a360"
+                      ></rect>
+                      <rect x="14" y="16" width="2" height="2" fill="#e6a360"
+                      ></rect>
+                      <rect x="20" y="16" width="2" height="2" fill="#e6a360"
+                      ></rect>
+                      <!-- Almond slivers -->
+                      <rect x="9" y="8" width="2" height="2" fill="#f3dfc1"
+                      ></rect>
+                      <rect x="25" y="18" width="2" height="2" fill="#f3dfc1"
+                      ></rect>
+                    </svg>
+                    <span class="door27-eaten-crumbs" hidden>· crumbs ·</span>
+                  </span>
+
+                  <span class="door27-flap" aria-hidden="true">
+                    <strong>27</strong>
+                    <small>peel</small>
+                  </span>
+                </button>
+                <span class="door27-label" id="door27-label">
+                  Taped on in red marker
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <p class="tray-copy" id="advent-caption">
+            Doors 1–24 were already pried open when Santa grabbed it. Poke any
+            empty cavity, or peel back his makeshift Door 27.
+          </p>
+        </div>
+      </article>
+
+      <!-- GIFT 3: Silvester Wunderkerze (New Year's Sparkler) -->
+      <article
+        class="tray-item"
+        id="gift-panel-sparkler"
+        data-gift-panel="sparkler"
+      >
+        <div class="tray-visual">
+          <div class="sparkler-stage" data-sparkler-stage data-lit="false">
+            <div class="sparkler-sparks" aria-hidden="true">
+              <span class="sp s1"></span>
+              <span class="sp s2"></span>
+              <span class="sp s3"></span>
+              <span class="sp s4"></span>
+              <span class="sp s5"></span>
+              <span class="sp s6"></span>
+            </div>
+            <div class="sparkler-stick" aria-hidden="true">
+              <span class="sparkler-coat"></span>
+              <span class="sparkler-wire"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="tray-content">
+          <h2>Silvester Wunderkerze</h2>
+          <p class="tray-copy" id="sparkler-caption">
+            The supermarket already switched from Christmas to New Year’s Eve,
+            so Santa grabbed a slightly bent sparkler.
+          </p>
+          <div class="tray-actions">
+            <button type="button" class="action-btn" id="light-sparkler-btn">
+              Light sparkler
+            </button>
+            <span class="tray-stat" id="sparkler-stat">Unlit</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- GIFT 4: Unreturned Weihnachtsmarkt Mug (sets mug on the room stool!) -->
+      <article class="tray-item" id="gift-panel-mug" data-gift-panel="mug">
+        <div class="tray-visual">
+          <div class="mug-stage">
+            <svg
+              class="mug-svg"
+              viewBox="0 0 56 56"
+              width="88"
+              height="88"
+              aria-hidden="true"
+              shape-rendering="crispEdges"
+            >
+              <!-- Mug handle -->
+              <rect x="38" y="20" width="10" height="18" fill="#b53338"></rect>
+              <rect x="40" y="24" width="5" height="10" fill="#1c1626"></rect>
+              <!-- Mug body -->
+              <rect x="10" y="14" width="30" height="32" fill="#c73939"></rect>
+              <rect x="12" y="12" width="26" height="4" fill="#f5ebd6"></rect>
+              <rect x="12" y="16" width="26" height="4" fill="#2c171b"></rect>
+              <!-- Festive gold band & snowflakes -->
+              <rect x="10" y="26" width="30" height="8" fill="#8f2429"></rect>
+              <rect x="15" y="29" width="3" height="3" fill="#ffd882"></rect>
+              <rect x="23" y="28" width="4" height="4" fill="#ffd882"></rect>
+              <rect x="32" y="29" width="3" height="3" fill="#ffd882"></rect>
+              <!-- Base -->
+              <rect x="12" y="46" width="26" height="3" fill="#8c2327"></rect>
+            </svg>
+            <span class="pfand-pill">3 € Pfand · too late</span>
+          </div>
+        </div>
+
+        <div class="tray-content">
+          <h2>Unreturned Market Mug</h2>
+          <p class="tray-copy" id="mug-caption">
+            Santa forgot to return this mug for the €3 deposit before the
+            Weihnachtsmarkt packed up on December 23. Yours now.
+          </p>
+          <div class="tray-actions">
+            <button
+              type="button"
+              class="action-btn"
+              id="place-mug-btn"
+              aria-pressed="false"
+            >
+              Fill with Glühwein &amp; set on stool
+            </button>
+            <span class="tray-stat" id="mug-stat">Empty (clean-ish)</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- UNWRAPPED DELIVERY SLIP sitting beside the gifts on the rug -->
+      <article class="tray-item" id="gift-panel-slip" data-gift-panel="slip">
+        <div class="tray-content tray-content-full">
+          <h2>North Pole Late Delivery Slip</h2>
+          <div class="delivery-slip" data-delivery-slip data-forgiven="false">
+            <div class="slip-rows">
+              <div class="slip-row">
+                <span>Scheduled</span><span>2026-12-24</span>
+              </div>
+              <div class="slip-row">
+                <span>Delivered</span><span>2026-12-27</span>
+              </div>
+              <div class="slip-row">
+                <span>Reason</span><span>72h sleigh layover + TÜV</span>
+              </div>
+              <div class="slip-row">
+                <span>Status</span><span id="slip-status">Awaiting stamp</span>
+              </div>
+            </div>
+
+            <div class="forgive-stamp" id="forgive-stamp" aria-hidden="true">
+              FORGIVEN<br />DEC 27
+            </div>
+          </div>
+
+          <p class="tray-copy" id="stamp-caption">
+            Left unwrapped beside the boxes. Stamp it so reindeer dispatch can
+            finally close Christmas 2026.
+          </p>
+
+          <div class="tray-actions">
+            <button
+              type="button"
+              class="action-btn"
+              id="forgive-btn"
+              aria-pressed="false"
+            >
+              Stamp: Forgiven
+            </button>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <p class="finale-line" id="finale-banner" hidden>
+      Christmas 2026 is officially closed—three days late, slightly dented, and
+      strangely cozy.
+    </p>
+
+    <p class="sr-only" id="live-announcer" role="status" aria-live="polite"></p>
+  </div>
+</div>
+
+<style>
+  .room-page[data-js="false"] .room-controls,
+  .room-page[data-js="false"] .rug-floor,
+  .room-page[data-js="false"] .tray-empty,
+  .room-page[data-js="false"] .tray-actions {
+    display: none;
+  }
+
+  .room-page[data-js="false"] .fireside-tray {
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .room-page[data-js="false"] .door27-flap {
+    transform: rotateY(-108deg);
+  }
+
+  .room-page[data-js="false"] .door-empty-btn,
+  .room-page[data-js="false"] .door27-btn {
+    cursor: default;
+  }
+
+  .room-page {
+    --frame: #3f3249;
+    --ink: #f5ebd6;
+    --ink-soft: #c7b8a3;
+    --gold: #ffd882;
+    --shadow: 4px 4px 0 rgba(7, 5, 11, 0.72);
+    --font-pixel: "Press Start 2P", monospace;
+    --font-body: "JetBrains Mono Variable", ui-monospace, monospace;
+
+    min-height: 100%;
+    overflow-x: clip;
+    background:
+      radial-gradient(
+        circle at 50% 22%,
+        rgba(247, 150, 52, 0.14),
+        transparent 36rem
+      ),
+      linear-gradient(180deg, #100d15 0%, #191421 55%, #120e17 100%);
+    color: var(--ink);
+    font-family: var(--font-body);
+    padding: clamp(0.5rem, 1.4vw, 0.85rem) clamp(0.75rem, 3vw, 1.5rem) 1.25rem;
+  }
+
+  .room-shell {
+    width: min(100%, 44rem);
+    margin: 0 auto;
+    display: grid;
+    gap: 0.55rem;
+  }
+
+  .room-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem 1rem;
+  }
+
+  .title-block {
+    display: grid;
+    gap: 0.25rem;
+  }
+
+  h1 {
+    margin: 0;
+    font-family: var(--font-pixel);
+    font-size: clamp(1.02rem, 3.2vw, 1.4rem);
+    line-height: 1.3;
+    color: #fff6e3;
+    text-shadow: 3px 3px 0 #09070d;
+  }
+
+  .subtitle {
+    margin: 0;
+    font-size: clamp(0.74rem, 1.7vw, 0.82rem);
+    color: var(--ink-soft);
+  }
+
+  .room-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .progress-badge {
+    font-family: var(--font-pixel);
+    font-size: 0.62rem;
+    color: var(--gold);
+    padding-right: 0.3rem;
+  }
+
+  .ctrl-btn {
+    min-height: 2.5rem;
+    padding: 0.4rem 0.7rem;
+    border: 2px solid #5a4868;
+    background: #231c2e;
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 0.76rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 3px 3px 0 #09070d;
+    transition:
+      transform 100ms ease,
+      background-color 140ms ease,
+      border-color 140ms ease;
+  }
+
+  .ctrl-btn:hover:not(:disabled) {
+    background: #2e253d;
+    border-color: var(--gold);
+    transform: translate(-1px, -1px);
+  }
+
+  .ctrl-btn:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 2px;
+  }
+
+  .ctrl-btn[aria-pressed="true"] {
+    background: var(--gold);
+    border-color: #fff5d9;
+    color: #17121e;
+  }
+
+  .ctrl-btn:disabled {
+    opacity: 0.42;
+    cursor: not-allowed;
+  }
+
+  .noscript-note {
+    margin: 0;
+    padding: 0.85rem 1rem;
+    border: 2px solid var(--gold);
+    background: #241d2f;
+    color: #fff3d6;
+    font-size: 0.84rem;
+    line-height: 1.55;
+  }
+
+  /* UNIFIED LIVING ROOM */
+  .living-room {
+    border: 3px solid var(--frame);
+    background: #3a2720;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+
+  .room-wall {
+    position: relative;
+    background: #1e1928;
+  }
+
+  .room-canvas {
+    position: relative;
+  }
+
+  .room-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    image-rendering: pixelated;
+  }
+
+  /* Stool reactive swap: stale cookie vs warm Glühwein mug */
+  .living-room[data-gluhwein="false"] :global(.stool-gluhwein) {
+    display: none;
+  }
+  .living-room[data-gluhwein="true"] :global(.stool-stale) {
+    display: none;
+  }
+
+  /* Sleigh softly bobs across the night window */
+  :global(.sleigh-silhouette) {
+    animation: sleigh-drift 4.5s ease-in-out infinite;
+  }
+  @keyframes sleigh-drift {
+    0%,
+    100% {
+      transform: translate(0, 0);
+    }
+    50% {
+      transform: translate(4px, -2px);
+    }
+  }
+
+  .living-room[data-forgiven="true"] :global(.sleigh-silhouette) {
+    opacity: 0.35;
+    transition: opacity 600ms ease;
+  }
+
+  /* Snow masked strictly inside the pixel window (x 18..76 / 320, y 15..65 / 120) */
+  .window-snow-mask {
+    position: absolute;
+    left: 5.625%;
+    top: 12.5%;
+    width: 18.125%;
+    height: 41.6%;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .w-flake {
+    position: absolute;
+    top: -6px;
+    width: 3px;
+    height: 3px;
+    background: #eef4ff;
+    opacity: 0.85;
+    animation: window-snow linear infinite;
+  }
+
+  @keyframes window-snow {
+    0% {
+      transform: translate3d(0, -4px, 0);
+      opacity: 0.9;
+    }
+    100% {
+      transform: translate3d(-4px, 76px, 0);
+      opacity: 0.2;
+    }
+  }
+
+  .hearth-glow {
+    position: absolute;
+    left: 46%;
+    top: 63%;
+    width: 14%;
+    height: 28%;
+    background: radial-gradient(
+      circle,
+      rgba(255, 178, 72, 0.36) 0%,
+      rgba(212, 85, 38, 0.08) 55%,
+      transparent 75%
+    );
+    pointer-events: none;
+    z-index: 2;
+    animation: fire-flicker 2.2s steps(3, end) infinite;
+  }
+
+  @keyframes fire-flicker {
+    0%,
+    100% {
+      opacity: 0.95;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.65;
+      transform: scale(0.94);
+    }
+  }
+
+  /* Crooked handwritten apology note taped to the chimney breast above the mantel */
+  .mantel-note {
+    position: absolute;
+    left: 52.5%;
+    top: 7%;
+    transform: translateX(-50%) rotate(-1.5deg);
+    z-index: 3;
+    margin: 0;
+    max-width: min(44%, 14.2rem);
+    background: #f8f0dc;
+    color: #1c1724;
+    border: 2px solid #1c1724;
+    box-shadow: 3px 3px 0 rgba(9, 7, 13, 0.55);
+    padding: 0.22rem 0.5rem;
+    font-size: clamp(0.6rem, 1.45vw, 0.7rem);
+    font-weight: 700;
+    line-height: 1.3;
+    text-align: center;
+  }
+
+  .mantel-note::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: -6px;
+    transform: translateX(-50%) rotate(2deg);
+    width: 24px;
+    height: 7px;
+    background: rgba(236, 224, 185, 0.8);
+    border: 1px solid rgba(28, 23, 36, 0.35);
+  }
+
+  /* WOVEN RUG FLOOR WITH 4 WRAPPED PRESENTS + 1 UNWRAPPED DELIVERY SLIP */
+  .rug-floor {
+    background: repeating-linear-gradient(
+      180deg,
+      #3a2720 0 18px,
+      #2c1d18 18px 19px
+    );
+    padding: 0.2rem clamp(0.65rem, 3.2vw, 2rem) 0.75rem;
+  }
+
+  .woven-rug {
+    position: relative;
+    background:
+      repeating-linear-gradient(
+        90deg,
+        rgba(255, 216, 130, 0.05) 0 8px,
+        transparent 8px 16px
+      ),
+      #6a2c35;
+    border: 3px solid #4d1e26;
+    box-shadow:
+      inset 0 0 0 4px #823943,
+      inset 0 0 0 6px #58242c,
+      0 4px 0 rgba(18, 11, 10, 0.55);
+    padding: 0.45rem 0.7rem 0.4rem;
+  }
+
+  .woven-rug::before,
+  .woven-rug::after {
+    content: "";
+    position: absolute;
+    top: 8px;
+    bottom: 8px;
+    width: 6px;
+    background: repeating-linear-gradient(
+      180deg,
+      #d9c5a6 0 4px,
+      transparent 4px 9px
+    );
+    pointer-events: none;
+  }
+  .woven-rug::before {
+    left: -9px;
+  }
+  .woven-rug::after {
+    right: -9px;
+  }
+
+  .gift-pile {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 0.55rem clamp(0.6rem, 2vw, 1.05rem);
+  }
+
+  .pile-slot {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  .pile-box {
+    --wrap-bg: #a82c32;
+    --wrap-stripe: #8c2228;
+    --ribbon: #ffd466;
+    --ribbon-edge: #bd851a;
+    --box-w: 4.5rem;
+    --box-h: 3.9rem;
+
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.35rem 0.25rem 0.18rem;
+    border: 2px solid transparent;
+    background: transparent;
+    color: var(--ink);
+    font-family: var(--font-body);
+    cursor: pointer;
+    min-width: 4.5rem;
+    min-height: 4rem;
+    transition: transform 140ms ease;
+  }
+
+  .box-tall {
+    --box-w: 4rem;
+    --box-h: 4.7rem;
+  }
+  .box-flat {
+    --box-w: 5.5rem;
+    --box-h: 2.95rem;
+  }
+  .box-cube {
+    --box-w: 3.9rem;
+    --box-h: 3.75rem;
+  }
+  .box-slim {
+    --box-w: 3.75rem;
+    --box-h: 4.35rem;
+  }
+
+  .theme-crimson {
+    --wrap-bg: #b23237;
+    --wrap-stripe: #92252a;
+    --ribbon: #ffd466;
+    --ribbon-edge: #bc851a;
+  }
+  .theme-pine {
+    --wrap-bg: #226b4d;
+    --wrap-stripe: #1a563d;
+    --ribbon: #f5e2ba;
+    --ribbon-edge: #b79f70;
+  }
+  .theme-teal {
+    --wrap-bg: #1e627e;
+    --wrap-stripe: #164f66;
+    --ribbon: #ffbe6b;
+    --ribbon-edge: #b47729;
+  }
+  .theme-plum {
+    --wrap-bg: #683673;
+    --wrap-stripe: #53295c;
+    --ribbon: #f6c4ca;
+    --ribbon-edge: #b77e85;
+  }
+
+  .pile-box:hover,
+  .slip-card-btn:hover {
+    transform: translateY(-4px);
+  }
+
+  .pile-box:focus-visible,
+  .slip-card-btn:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 2px;
+  }
+
+  .pile-box[data-selected="true"],
+  .slip-card-btn[data-selected="true"] {
+    border-color: var(--gold);
+    background: rgba(255, 216, 130, 0.14);
+  }
+
+  /* Tissue peaks emerging cleanly from opened box rim */
+  .box-tissue {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 1px;
+    height: 0;
+    width: var(--box-w);
+    overflow: visible;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 1;
+    transform: translateY(15px);
+    transition: opacity 180ms ease;
+  }
+
+  .tissue-peak {
+    display: block;
+    background: #f6ecd7;
+    border: 2px solid #140f19;
+    border-bottom: 0;
+  }
+  .tissue-peak.p1 {
+    width: 14px;
+    height: 12px;
+    transform: rotate(-12deg) translateY(2px);
+  }
+  .tissue-peak.p2 {
+    width: 18px;
+    height: 16px;
+    background: #ffe3a3;
+    transform: translateY(1px);
+  }
+  .tissue-peak.p3 {
+    width: 14px;
+    height: 11px;
+    transform: rotate(12deg) translateY(2px);
+  }
+
+  .box-lid {
+    position: relative;
+    width: calc(var(--box-w) + 6px);
+    height: 12px;
+    background: var(--wrap-bg);
+    border: 2px solid #140f19;
+    box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.22);
+    transition:
+      transform 220ms ease,
+      opacity 220ms ease;
+    z-index: 2;
+  }
+
+  .box-bow {
+    position: absolute;
+    left: 50%;
+    top: -9px;
+    transform: translateX(-50%);
+    width: 22px;
+    height: 9px;
+    background: var(--ribbon);
+    border: 2px solid var(--ribbon-edge);
+  }
+
+  .box-body {
+    position: relative;
+    margin-top: -0.38rem;
+    width: var(--box-w);
+    height: var(--box-h);
+    border: 2px solid #140f19;
+    box-shadow: 3px 3px 0 rgba(18, 9, 10, 0.65);
+    background: repeating-linear-gradient(
+      135deg,
+      var(--wrap-bg) 0 8px,
+      var(--wrap-stripe) 8px 16px
+    );
+    overflow: hidden;
+    z-index: 2;
+  }
+
+  .rib-v,
+  .rib-h {
+    position: absolute;
+    background: var(--ribbon);
+    box-shadow: inset 0 0 0 1px var(--ribbon-edge);
+    transition:
+      transform 200ms ease,
+      opacity 200ms ease;
+  }
+  .rib-v {
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 11px;
+    transform: translateX(-50%);
+  }
+  .rib-h {
+    left: 0;
+    right: 0;
+    top: 50%;
+    height: 10px;
+    transform: translateY(-50%);
+  }
+
+  .pile-box.is-unwrapping .box-lid {
+    transform: translateY(-14px) rotate(-10deg);
+    opacity: 0;
+  }
+  .pile-box.is-unwrapping .rib-v,
+  .pile-box.is-unwrapping .rib-h {
+    opacity: 0;
+    transform: scale(0);
+  }
+
+  .pile-box[data-unwrapped="true"] .box-lid {
+    transform: translate(14px, 4px) rotate(22deg);
+    opacity: 0;
+    pointer-events: none;
+  }
+  .pile-box[data-unwrapped="true"] .box-tissue {
+    opacity: 1;
+  }
+  .pile-box[data-unwrapped="true"] .rib-v {
+    opacity: 0;
+  }
+  .pile-box[data-unwrapped="true"] .rib-h {
+    opacity: 0.45;
+    top: 72%;
+  }
+  .pile-box[data-unwrapped="true"] .box-body {
+    box-shadow:
+      inset 0 6px 0 rgba(16, 11, 20, 0.55),
+      3px 3px 0 rgba(18, 9, 10, 0.65);
+  }
+
+  /* Unwrapped postal delivery slip sitting beside the boxes */
+  .slip-card-btn {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.5rem 0.3rem 0.25rem;
+    border: 2px solid transparent;
+    background: transparent;
+    color: var(--ink);
+    font-family: var(--font-body);
+    cursor: pointer;
+    min-width: 4.8rem;
+    min-height: 4rem;
+    transition: transform 140ms ease;
+  }
+
+  .mini-slip-paper {
+    position: relative;
+    width: 4.8rem;
+    height: 3.35rem;
+    background: #f8f0dc;
+    border: 2px solid #140f19;
+    box-shadow: 3px 3px 0 rgba(18, 9, 10, 0.65);
+    padding: 0.3rem 0.35rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    transform: rotate(-2deg);
+  }
+
+  .mini-slip-head {
+    font-size: 0.48rem;
+    font-weight: 900;
+    color: #b52424;
+    letter-spacing: 0.04em;
+    border-bottom: 1px solid rgba(20, 15, 25, 0.3);
+    padding-bottom: 0.1rem;
+  }
+
+  .mini-slip-line {
+    display: block;
+    height: 3px;
+    width: 100%;
+    background: rgba(28, 23, 36, 0.32);
+  }
+  .mini-slip-line.short {
+    width: 64%;
+  }
+
+  .mini-slip-stamp {
+    position: absolute;
+    right: 4px;
+    bottom: 4px;
+    border: 1.5px solid #b52424;
+    color: #b52424;
+    font-size: 0.48rem;
+    font-weight: 900;
+    padding: 0 2px;
+    opacity: 0;
+    transform: rotate(-10deg);
+    transition: opacity 150ms ease;
+  }
+
+  .slip-card-btn[data-forgiven="true"] .mini-slip-stamp {
+    opacity: 1;
+  }
+
+  .paper-tag {
+    background: #f7eed9;
+    color: #1c1724;
+    border: 2px solid #1c1724;
+    padding: 0.14rem 0.38rem;
+    font-size: 0.68rem;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+
+  .pile-box[data-unwrapped="true"] .paper-tag,
+  .slip-card-btn[data-forgiven="true"] .paper-tag {
+    background: #2b1a20;
+    color: var(--gold);
+    border-color: var(--gold);
+  }
+
+  /* Spark burst */
+  .spark-burst {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 4;
+  }
+  .spark-burst span {
+    position: absolute;
+    top: 38%;
+    left: 50%;
+    width: 6px;
+    height: 6px;
+    opacity: 0;
+    background: var(--gold);
+  }
+  .spark-burst span:nth-child(2n) {
+    background: #fff7e6;
+  }
+  .pile-box.just-unwrapped .spark-burst span {
+    animation: spark-pop 460ms steps(5, end) forwards;
+  }
+  .pile-box.just-unwrapped .spark-burst span:nth-child(1) {
+    --dx: -30px;
+    --dy: -26px;
+  }
+  .pile-box.just-unwrapped .spark-burst span:nth-child(2) {
+    --dx: 28px;
+    --dy: -28px;
+  }
+  .pile-box.just-unwrapped .spark-burst span:nth-child(3) {
+    --dx: -34px;
+    --dy: 6px;
+  }
+  .pile-box.just-unwrapped .spark-burst span:nth-child(4) {
+    --dx: 34px;
+    --dy: 8px;
+  }
+
+  @keyframes spark-pop {
+    0% {
+      opacity: 1;
+      transform: translate(-50%, -50%);
+    }
+    100% {
+      opacity: 0;
+      transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy)));
+    }
+  }
+
+  /* SINGLE FOCUSED FIRESIDE TRAY */
+  .fireside-tray {
+    border: 3px solid var(--frame);
+    background: #1c1626;
+    box-shadow: var(--shadow);
+    padding: clamp(0.62rem, 1.5vw, 0.8rem) clamp(0.95rem, 2.4vw, 1.25rem);
+  }
+
+  .tray-empty p {
+    margin: 0;
+    font-size: 0.84rem;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    text-align: center;
+  }
+  .tray-empty[hidden] {
+    display: none;
+  }
+
+  .tray-item {
+    display: grid;
+    gap: 0.85rem;
+    align-items: center;
+    animation: tray-in 180ms ease-out;
+  }
+  .tray-item[hidden] {
+    display: none;
+  }
+
+  @media (min-width: 36rem) {
+    .tray-item:has(.tray-visual) {
+      grid-template-columns: auto minmax(0, 1fr);
+    }
+  }
+
+  @keyframes tray-in {
+    from {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .tray-visual {
+    display: grid;
+    place-items: center;
+  }
+  .tray-content {
+    display: grid;
+    gap: 0.45rem;
+  }
+  .tray-content-full {
+    grid-column: 1 / -1;
+  }
+
+  h2 {
+    margin: 0;
+    font-family: var(--font-pixel);
+    font-size: clamp(0.8rem, 2.2vw, 0.94rem);
+    line-height: 1.45;
+    color: #fff5de;
+  }
+
+  .tray-copy {
+    margin: 0;
+    font-size: 0.84rem;
+    line-height: 1.55;
+    color: var(--ink-soft);
+  }
+
+  .tray-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.7rem;
+  }
+
+  .action-btn {
+    min-height: 2.6rem;
+    padding: 0.45rem 0.9rem;
+    border: 2px solid var(--gold);
+    background: #a93232;
+    color: #fff8eb;
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 3px 3px 0 #09070d;
+    transition:
+      transform 100ms ease,
+      background-color 140ms ease;
+  }
+  .action-btn:hover {
+    background: #c53c3c;
+    transform: translate(-1px, -1px);
+  }
+  .action-btn:active {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 #09070d;
+  }
+  .action-btn:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 3px;
+  }
+  .action-btn[aria-pressed="true"] {
+    background: #287551;
+    border-color: #a8f0c8;
+    color: #f6fff9;
+  }
+
+  .tray-stat {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--gold);
+  }
+
+  /* Gift 1: Clearance Chocolate Santa */
+  .choco-stage {
+    display: grid;
+    justify-items: center;
+    gap: 0.35rem;
+  }
+  .choco-svg {
+    display: block;
+    image-rendering: pixelated;
+  }
+  .choco-stage[data-bites="1"] :global(.choco-top),
+  .choco-stage[data-bites="2"] :global(.choco-top),
+  .choco-stage[data-bites="3"] :global(.choco-top) {
+    opacity: 0;
+  }
+  .choco-stage[data-bites="2"] :global(.choco-head),
+  .choco-stage[data-bites="3"] :global(.choco-head) {
+    opacity: 0;
+  }
+  .choco-stage[data-bites="3"] :global(.choco-body) {
+    opacity: 0;
+  }
+  .price-pill {
+    background: #ff7b24;
+    color: #1a1210;
+    border: 2px solid #1a1210;
+    padding: 0.14rem 0.42rem;
+    font-size: 0.7rem;
+    font-weight: 900;
+  }
+
+  /* Gift 2: Tactile Cardboard Second-Hand Advent Calendar + Hinged Door 27 */
+  .advent-head-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+  .advent-year-tag {
+    font-size: 0.68rem;
+    font-weight: 800;
+    color: var(--gold);
+    border: 1px solid #5a4868;
+    background: #251d32;
+    padding: 0.12rem 0.4rem;
+  }
+  .advent-calendar {
+    background:
+      radial-gradient(
+        circle at 18% 22%,
+        rgba(255, 224, 140, 0.14),
+        transparent 10rem
+      ),
+      radial-gradient(
+        circle at 82% 80%,
+        rgba(199, 57, 57, 0.18),
+        transparent 12rem
+      ),
+      linear-gradient(180deg, #1b4234 0%, #143227 100%);
+    border: 3px solid #967740;
+    box-shadow:
+      inset 0 0 0 2px #265946,
+      3px 3px 0 #09070d;
+    padding: 0.48rem 0.6rem 0.52rem;
+    display: grid;
+    gap: 0.45rem;
+  }
+  .advent-banner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.35rem;
+    border-bottom: 1px dashed rgba(255, 216, 130, 0.4);
+    padding-bottom: 0.35rem;
+    font-family: var(--font-pixel);
+    font-size: 0.56rem;
+    color: #ffe399;
+    letter-spacing: 0.04em;
+  }
+  .advent-banner-sub {
+    font-family: var(--font-body);
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: #c8dccf;
+  }
+  .advent-body {
+    display: grid;
+    gap: 0.75rem;
+    align-items: center;
+  }
+  @media (min-width: 36rem) {
+    .advent-body {
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+  }
+  .advent-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.35rem;
+  }
+  @media (min-width: 26rem) {
+    .advent-grid {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 0.32rem;
+    }
+  }
+  @media (min-width: 36rem) {
+    .advent-grid {
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+    }
+  }
+  .door-empty-btn {
+    position: relative;
+    height: 2.55rem;
+    padding: 0;
+    border: 1px dashed rgba(255, 224, 150, 0.38);
+    background: #0d1915;
+    color: #d6c5a3;
+    font-family: var(--font-body);
+    cursor: pointer;
+    overflow: hidden;
+    box-shadow: inset 2px 2px 0 rgba(0, 0, 0, 0.65);
+    transition: border-color 120ms ease;
+  }
+  @media (min-width: 26rem) {
+    .door-empty-btn {
+      height: 2.2rem;
+    }
+  }
+  @media (min-width: 36rem) {
+    .door-empty-btn {
+      height: 2rem;
+    }
+  }
+  .door-empty-btn:hover,
+  .door-empty-btn[data-poked="true"] {
+    border-color: var(--gold);
+  }
+  .door-empty-btn:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+    z-index: 2;
+  }
+  /* Faint dark plastic hollow cavity inside each pried-open door */
+  .door-cavity {
+    position: absolute;
+    inset: 4px 5px;
+    border-radius: 3px;
+    background: radial-gradient(circle at 50% 45%, #1b2621 0%, #09100d 78%);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+  }
+  /* Torn perforated cardboard flap folded open along the left hinge */
+  .door-flap {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 46%;
+    background: #235340;
+    border-right: 1px solid #967740;
+    color: #f3dfb0;
+    font-size: 0.62rem;
+    font-weight: 800;
+    display: grid;
+    place-items: center;
+    transform-origin: left center;
+    transform: skewY(-6deg);
+    box-shadow: 2px 0 3px rgba(0, 0, 0, 0.45);
+  }
+  .door-empty-btn:nth-child(3n) .door-flap {
+    background: #6e2830;
+    transform: skewY(5deg);
+  }
+  .door-empty-btn:nth-child(5n) .door-flap {
+    background: #294661;
+  }
+
+  /* Taped-on makeshift Door 27 with 3D hinged flap & pixel Spekulatius inside */
+  .door27-slot {
+    display: grid;
+    justify-items: center;
+    gap: 0.35rem;
+  }
+  .door27-btn {
+    position: relative;
+    width: 6.4rem;
+    height: 5.4rem;
+    padding: 0;
+    border: 2px dashed #c73939;
+    background: #171012;
+    color: var(--ink);
+    font-family: var(--font-body);
+    cursor: pointer;
+    box-shadow: 3px 3px 0 #09070d;
+    perspective: 420px;
+    transform: rotate(2deg);
+  }
+  .door27-btn:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 3px;
+  }
+  .tape-strip {
+    position: absolute;
+    background: rgba(244, 232, 194, 0.86);
+    border: 1px solid rgba(28, 23, 36, 0.35);
+    pointer-events: none;
+    z-index: 4;
+  }
+  .tape-top {
+    top: -6px;
+    left: 50%;
+    transform: translateX(-50%) rotate(-4deg);
+    width: 34px;
+    height: 10px;
+  }
+  .tape-side {
+    right: -7px;
+    bottom: 10px;
+    transform: rotate(78deg);
+    width: 24px;
+    height: 8px;
+  }
+  .door27-cavity {
+    position: absolute;
+    inset: 3px;
+    background: radial-gradient(circle at 50% 50%, #2a1f1b 0%, #140d0c 85%);
+    border: 1px solid rgba(255, 216, 130, 0.25);
+    display: grid;
+    place-items: center;
+  }
+  .spekulatius-svg {
+    display: block;
+    image-rendering: pixelated;
+  }
+  .advent-calendar[data-door27="eaten"] .spekulatius-svg,
+  .spekulatius-svg[hidden],
+  .door27-eaten-crumbs[hidden] {
+    display: none;
+  }
+  .door27-eaten-crumbs {
+    font-size: 0.68rem;
+    color: #c7a982;
+    font-weight: 700;
+  }
+  .door27-flap {
+    position: absolute;
+    inset: 0;
+    background: #f8efda;
+    border: 2px solid #c73939;
+    display: grid;
+    place-content: center;
+    gap: 0.1rem;
+    text-align: center;
+    transform-origin: left center;
+    transition: transform 280ms cubic-bezier(0.2, 0.9, 0.3, 1);
+    z-index: 3;
+    backface-visibility: hidden;
+  }
+  .door27-flap strong {
+    font-family: var(--font-pixel);
+    font-size: 1.15rem;
+    color: #c73939;
+    line-height: 1.1;
+  }
+  .door27-flap small {
+    font-size: 0.68rem;
+    font-weight: 800;
+    color: #3d2c28;
+    text-transform: uppercase;
+  }
+  .advent-calendar[data-door27="open"] .door27-flap,
+  .advent-calendar[data-door27="eaten"] .door27-flap {
+    transform: rotateY(-108deg);
+  }
+  .door27-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--gold);
+    text-align: center;
+  }
+
+  /* Gift 3: Silvester Wunderkerze */
+  .sparkler-stage {
+    position: relative;
+    width: 104px;
+    height: 104px;
+    display: grid;
+    place-items: center;
+    background: #120e1a;
+    border: 2px solid #473957;
+    overflow: hidden;
+  }
+  .sparkler-stick {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transform: rotate(12deg);
+  }
+  .sparkler-coat {
+    width: 7px;
+    height: 44px;
+    background: #8c8791;
+    border: 1px solid #3c3842;
+    transition:
+      height 2.4s linear,
+      background-color 200ms ease;
+  }
+  .sparkler-wire {
+    width: 2px;
+    height: 36px;
+    background: #c7c4ce;
+  }
+  .sparkler-sparks {
+    position: absolute;
+    left: 54%;
+    top: 18%;
+    pointer-events: none;
+    opacity: 0;
+  }
+  .sparkler-stage[data-lit="true"] .sparkler-sparks {
+    opacity: 1;
+  }
+  .sparkler-stage[data-lit="true"] .sparkler-coat {
+    background: #c79a6b;
+  }
+  .sparkler-stage[data-lit="spent"] .sparkler-coat {
+    height: 10px;
+    background: #3d3740;
+  }
+  .sp {
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    background: #ffe285;
+  }
+  .sp:nth-child(2n) {
+    background: #ffffff;
+  }
+  .sp:nth-child(3n) {
+    background: #ff9c42;
+  }
+  .sparkler-stage[data-lit="true"] .s1 {
+    animation: sp-fly 380ms steps(4, end) infinite;
+    --sx: -22px;
+    --sy: -14px;
+  }
+  .sparkler-stage[data-lit="true"] .s2 {
+    animation: sp-fly 320ms steps(4, end) infinite 70ms;
+    --sx: 22px;
+    --sy: -16px;
+  }
+  .sparkler-stage[data-lit="true"] .s3 {
+    animation: sp-fly 420ms steps(4, end) infinite 120ms;
+    --sx: -26px;
+    --sy: 8px;
+  }
+  .sparkler-stage[data-lit="true"] .s4 {
+    animation: sp-fly 350ms steps(4, end) infinite 40ms;
+    --sx: 24px;
+    --sy: 12px;
+  }
+  .sparkler-stage[data-lit="true"] .s5 {
+    animation: sp-fly 400ms steps(4, end) infinite 170ms;
+    --sx: 0px;
+    --sy: -24px;
+  }
+  .sparkler-stage[data-lit="true"] .s6 {
+    animation: sp-fly 360ms steps(4, end) infinite 90ms;
+    --sx: 12px;
+    --sy: 18px;
+  }
+
+  @keyframes sp-fly {
+    0% {
+      opacity: 1;
+      transform: translate(0, 0) scale(1);
+    }
+    100% {
+      opacity: 0;
+      transform: translate(var(--sx), var(--sy)) scale(0.4);
+    }
+  }
+
+  /* Gift 4: Unreturned Weihnachtsmarkt Mug */
+  .mug-stage {
+    display: grid;
+    justify-items: center;
+    gap: 0.35rem;
+  }
+  .mug-svg {
+    display: block;
+    image-rendering: pixelated;
+  }
+  .pfand-pill {
+    background: #2b2135;
+    color: var(--gold);
+    border: 2px solid #5e4c70;
+    padding: 0.14rem 0.42rem;
+    font-size: 0.7rem;
+    font-weight: 800;
+  }
+
+  /* Late delivery slip */
+  .delivery-slip {
+    position: relative;
+    background: #f8f0dc;
+    color: #1c1826;
+    border: 3px solid #1c1826;
+    padding: 0.62rem 0.85rem;
+    overflow: hidden;
+  }
+  .slip-rows {
+    display: grid;
+    gap: 0.24rem;
+    font-size: 0.8rem;
+  }
+  .slip-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    border-bottom: 1px dashed rgba(28, 24, 38, 0.25);
+    padding-bottom: 0.18rem;
+  }
+  .slip-row:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+  .slip-row > :last-child {
+    font-weight: 700;
+    text-align: right;
+  }
+  .forgive-stamp {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%) rotate(-8deg) scale(1.3);
+    opacity: 0;
+    pointer-events: none;
+    border: 3px solid #b52424;
+    background: rgba(248, 240, 220, 0.92);
+    color: #b52424;
+    padding: 0.3rem 0.55rem;
+    text-align: center;
+    font-family: var(--font-pixel);
+    font-size: 0.58rem;
+    line-height: 1.45;
+    transition:
+      opacity 140ms ease,
+      transform 180ms cubic-bezier(0.2, 1.3, 0.4, 1);
+  }
+  .delivery-slip[data-forgiven="true"] .forgive-stamp {
+    opacity: 1;
+    transform: translate(-50%, -50%) rotate(-8deg) scale(1);
+  }
+
+  .finale-line {
+    margin: 0;
+    padding: 0.52rem 0.85rem;
+    border: 2px dashed var(--gold);
+    background: rgba(255, 216, 130, 0.08);
+    color: #fff3d4;
+    font-size: 0.8rem;
+    line-height: 1.45;
+    text-align: center;
+  }
+  .finale-line[hidden] {
+    display: none;
+  }
+
+  @media (max-width: 30rem) {
+    .room-wall {
+      display: grid;
+    }
+    .mantel-note {
+      position: relative;
+      left: auto;
+      top: auto;
+      transform: rotate(-0.6deg);
+      margin: 0.55rem auto 0.35rem;
+      max-width: calc(100% - 1.5rem);
+      font-size: 0.72rem;
+      order: -1;
+    }
+    .forgive-stamp {
+      display: none;
+      position: static;
+      width: fit-content;
+      margin: 0.55rem auto 0;
+      transform: rotate(-2deg);
+    }
+    .delivery-slip[data-forgiven="true"] .forgive-stamp {
+      display: block;
+      transform: rotate(-2deg);
+    }
+  }
+
+  @media (max-width: 24rem) {
+    .room-controls {
+      gap: 0.35rem;
+    }
+    .progress-badge {
+      font-size: 0.58rem;
+      padding-right: 0.15rem;
+    }
+    .ctrl-btn {
+      padding: 0.35rem 0.52rem;
+      font-size: 0.72rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .w-flake,
+    .hearth-glow,
+    :global(.sleigh-silhouette),
+    .pile-box.just-unwrapped .spark-burst span,
+    .tray-item,
+    .sparkler-stage[data-lit="true"] .sp {
+      animation: none !important;
+    }
+    .w-flake {
+      top: 32%;
+    }
+    .sparkler-stage[data-lit="true"] .sp {
+      opacity: 0.9;
+      transform: translate(calc(var(--sx) * 0.65), calc(var(--sy) * 0.65));
+    }
+    .ctrl-btn,
+    .action-btn,
+    .pile-box,
+    .slip-card-btn,
+    .box-lid,
+    .box-tissue,
+    .rib-v,
+    .rib-h,
+    .forgive-stamp,
+    .door27-flap,
+    .sparkler-coat {
+      transition: none !important;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .room-page,
+    .living-room,
+    .woven-rug,
+    .fireside-tray,
+    .mantel-note,
+    .delivery-slip,
+    .advent-calendar,
+    .finale-line {
+      background: Canvas;
+      color: CanvasText;
+      border-color: CanvasText;
+      box-shadow: none;
+    }
+    .ctrl-btn,
+    .action-btn,
+    .door-empty-btn,
+    .door27-btn,
+    .paper-tag {
+      background: ButtonFace;
+      color: ButtonText;
+      border-color: ButtonText;
+      box-shadow: none;
+    }
+    .ctrl-btn[aria-pressed="true"],
+    .action-btn[aria-pressed="true"],
+    .door-empty-btn[data-poked="true"],
+    .door27-btn[aria-pressed="true"],
+    .pile-box[data-selected="true"],
+    .slip-card-btn[data-selected="true"] {
+      border-color: Highlight;
+    }
+    .forgive-stamp {
+      background: Canvas;
+      color: Highlight;
+      border-color: Highlight;
+    }
+  }
+</style>
+
+<script is:inline>
+  const STORAGE_KEY = "taeglich:2026-12-27:v4";
+  const GIFT_IDS = ["chocolate", "advent", "sparkler", "mug"];
+  const ALL_PANELS = [...GIFT_IDS, "slip"];
+  const GIFT_LABELS = {
+    chocolate: { tag: "To: You", title: "Clearance Chocolate Santa" },
+    advent: { tag: "Sorry", title: "Second-Hand Advent Calendar" },
+    sparkler: { tag: "Use by Dec 31", title: "Silvester Wunderkerze" },
+    mug: { tag: "Fragile", title: "Unreturned Market Mug" },
+  };
+  const CHOCO_CAPTIONS = [
+    "Slightly dented shoulder, bright orange −70% sticker slapped over his coat. Pulled from the bin right next to the first Easter bunnies.",
+    "Hat gone. Hollow inside, unmistakably December clearance chocolate.",
+    "Head gone too. Honestly, still beats novelty socks.",
+    "Just crumpled red foil left. Zero regrets.",
+  ];
+  const CHOCO_STATS = [
+    "Whole (slightly dented)",
+    "1 bite taken",
+    "2 bites taken",
+    "Just foil left",
+  ];
+
+  const root = document.querySelector("[data-delayed-santa]");
+  if (root) {
+    root.dataset.js = "true";
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const livingRoom = root.querySelector(".living-room");
+    const counterNum = root.querySelector("[data-counter-num]");
+    const soundToggle = root.querySelector("#sound-toggle");
+    const rewrapBtn = root.querySelector("#rewrap-all");
+    const trayEmpty = root.querySelector("#tray-empty");
+    const finaleBanner = root.querySelector("#finale-banner");
+    const announcer = root.querySelector("#live-announcer");
+    const slipBtn = root.querySelector("[data-slip-btn]");
+
+    const chocoStage = root.querySelector("[data-choco-stage]");
+    const chocoCaption = root.querySelector("#choco-caption");
+    const chocoStat = root.querySelector("#choco-stat");
+    const biteChocoBtn = root.querySelector("#bite-choco-btn");
+
+    const adventBoard = root.querySelector("[data-advent-board]");
+    const door27Btn = root.querySelector("#door27-btn");
+    const door27Label = root.querySelector("#door27-label");
+    const emptyDoorBtns = Array.from(
+      root.querySelectorAll("[data-empty-door]"),
+    );
+    const adventCaption = root.querySelector("#advent-caption");
+
+    const sparklerStage = root.querySelector("[data-sparkler-stage]");
+    const sparklerCaption = root.querySelector("#sparkler-caption");
+    const sparklerStat = root.querySelector("#sparkler-stat");
+    const lightSparklerBtn = root.querySelector("#light-sparkler-btn");
+
+    const mugCaption = root.querySelector("#mug-caption");
+    const mugStat = root.querySelector("#mug-stat");
+    const placeMugBtn = root.querySelector("#place-mug-btn");
+
+    const deliverySlip = root.querySelector("[data-delivery-slip]");
+    const slipStatus = root.querySelector("#slip-status");
+    const stampCaption = root.querySelector("#stamp-caption");
+    const forgiveBtn = root.querySelector("#forgive-btn");
+
+    const defaultState = () => ({
+      unwrapped: [],
+      selected: null,
+      bites: 0,
+      door27State: "closed",
+      pokedDoorNote: "",
+      sparklerState: "unlit",
+      mugPlaced: false,
+      forgiven: false,
+    });
+
+    function loadState() {
+      try {
+        const raw = window.localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultState();
+        const parsed = JSON.parse(raw);
+        if (!parsed || typeof parsed !== "object") return defaultState();
+        const unwrapped = Array.isArray(parsed.unwrapped)
+          ? [...new Set(parsed.unwrapped.filter((id) => GIFT_IDS.includes(id)))]
+          : [];
+        const selected =
+          typeof parsed.selected === "string" &&
+          (parsed.selected === "slip" || unwrapped.includes(parsed.selected))
+            ? parsed.selected
+            : unwrapped.at(-1) || null;
+        return {
+          unwrapped,
+          selected,
+          bites: Number.isFinite(parsed.bites)
+            ? Math.min(3, Math.max(0, Math.trunc(parsed.bites)))
+            : 0,
+          door27State:
+            parsed.door27State === "open" || parsed.door27State === "eaten"
+              ? parsed.door27State
+              : "closed",
+          pokedDoorNote: "",
+          sparklerState:
+            parsed.sparklerState === "lit" || parsed.sparklerState === "spent"
+              ? "spent"
+              : "unlit",
+          mugPlaced: Boolean(parsed.mugPlaced),
+          forgiven: Boolean(parsed.forgiven),
+        };
+      } catch {
+        return defaultState();
+      }
+    }
+
+    function saveState() {
+      try {
+        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch {
+        // Ignore storage errors in private browsing modes.
+      }
+    }
+
+    let state = loadState();
+    let soundEnabled = false;
+    let audioCtx = null;
+    let sparklerTimer = null;
+    let announceTimer = null;
+    const unwrapTimers = new Map();
+    const sparkBurstTimers = new Map();
+
+    function announce(message) {
+      if (!announcer) return;
+      if (announceTimer) window.clearTimeout(announceTimer);
+      announcer.textContent = "";
+      announceTimer = window.setTimeout(() => {
+        announcer.textContent = message;
+        announceTimer = null;
+      }, 20);
+    }
+
+    function ensureAudio() {
+      if (!soundEnabled) return null;
+      try {
+        const AudioCtor =
+          window.AudioContext || Reflect.get(window, "webkitAudioContext");
+        if (!AudioCtor) return null;
+        if (!audioCtx) audioCtx = new AudioCtor();
+        if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+        return audioCtx;
+      } catch {
+        return null;
+      }
+    }
+
+    function playTone(
+      freq,
+      duration,
+      type = "triangle",
+      gainPeak = 0.08,
+      delay = 0,
+    ) {
+      const ctx = ensureAudio();
+      if (!ctx) return;
+      try {
+        const now = ctx.currentTime + delay;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(gainPeak, now + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + duration + 0.02);
+      } catch {
+        // Ignore Web Audio errors in restricted browser environments.
+      }
+    }
+
+    function playNoiseBurst(seconds = 0.09, freq = 1800, gainValue = 0.07) {
+      const ctx = ensureAudio();
+      if (!ctx) return;
+      try {
+        const bufferSize = Math.floor(ctx.sampleRate * seconds);
+        const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i += 1) {
+          data[i] = (Math.random() * 2 - 1) * (1 - i / bufferSize);
+        }
+        const noise = ctx.createBufferSource();
+        noise.buffer = buffer;
+        const filter = ctx.createBiquadFilter();
+        filter.type = "bandpass";
+        filter.frequency.value = freq;
+        const gain = ctx.createGain();
+        gain.gain.value = gainValue;
+        noise.connect(filter);
+        filter.connect(gain);
+        gain.connect(ctx.destination);
+        noise.start();
+      } catch {
+        // Ignore Web Audio errors in restricted browser environments.
+      }
+    }
+
+    function playPaperUnwrap() {
+      playNoiseBurst(0.09, 1800, 0.07);
+      playTone(523.25, 0.14, "triangle", 0.06, 0.06);
+      playTone(659.25, 0.2, "triangle", 0.06, 0.14);
+    }
+
+    function playCrunch() {
+      playNoiseBurst(0.07, 1100, 0.08);
+      playTone(260, 0.08, "square", 0.04, 0.02);
+    }
+
+    function playSparklerFzz() {
+      playNoiseBurst(0.32, 3200, 0.06);
+      playTone(1318.5, 0.18, "sine", 0.04, 0.05);
+      playTone(1760, 0.22, "sine", 0.03, 0.14);
+    }
+
+    function playStampThud() {
+      playTone(145, 0.12, "square", 0.06, 0);
+      playTone(95, 0.16, "triangle", 0.07, 0.03);
+    }
+
+    function renderItems() {
+      if (chocoStage) chocoStage.dataset.bites = String(state.bites);
+      if (chocoCaption) chocoCaption.textContent = CHOCO_CAPTIONS[state.bites];
+      if (chocoStat) chocoStat.textContent = CHOCO_STATS[state.bites];
+      if (biteChocoBtn) {
+        biteChocoBtn.textContent =
+          state.bites === 0
+            ? "Peel foil & take a bite"
+            : state.bites < 3
+              ? "Take another bite"
+              : "Unwrap a spare one";
+      }
+
+      if (adventBoard) adventBoard.dataset.door27 = state.door27State;
+      if (door27Btn) {
+        const isOpen = state.door27State !== "closed";
+        const isEaten = state.door27State === "eaten";
+        door27Btn.setAttribute("aria-pressed", String(isOpen));
+        door27Btn.setAttribute(
+          "aria-label",
+          state.door27State === "closed"
+            ? "Door 27, taped on by Santa — peel open"
+            : state.door27State === "open"
+              ? "Door 27, open — click to eat Gewürzspekulatius"
+              : "Door 27, empty crumbs — click to tape shut",
+        );
+        const biscuitSvg = door27Btn.querySelector(".spekulatius-svg");
+        const crumbsEl = door27Btn.querySelector(".door27-eaten-crumbs");
+        if (biscuitSvg) biscuitSvg.toggleAttribute("hidden", isEaten);
+        if (crumbsEl) crumbsEl.hidden = !isEaten;
+      }
+      if (door27Label) {
+        door27Label.textContent =
+          state.door27State === "closed"
+            ? "Taped on in red marker"
+            : state.door27State === "open"
+              ? "Click biscuit to eat"
+              : "Eaten (click to reset)";
+      }
+      if (adventCaption) {
+        if (state.pokedDoorNote) {
+          adventCaption.textContent = state.pokedDoorNote;
+        } else if (state.door27State === "open") {
+          adventCaption.textContent =
+            "Door 27 revealed 1× slightly dusty Gewürzspekulatius. Technically still an Advent calendar if nobody checks the math.";
+        } else if (state.door27State === "eaten") {
+          adventCaption.textContent =
+            "Crunchy. Now all 25 doors of this 24-door calendar are empty.";
+        } else {
+          adventCaption.textContent =
+            "Doors 1–24 were already pried open when Santa grabbed it. Poke any empty cavity, or peel back his makeshift Door 27.";
+        }
+      }
+
+      if (sparklerStage) {
+        sparklerStage.dataset.lit =
+          state.sparklerState === "lit"
+            ? "true"
+            : state.sparklerState === "spent"
+              ? "spent"
+              : "false";
+      }
+      if (sparklerCaption && sparklerStat && lightSparklerBtn) {
+        if (state.sparklerState === "lit") {
+          sparklerCaption.textContent =
+            "Fizzing bright gold. Smells like December 31 four days early.";
+          sparklerStat.textContent = "Sparking!";
+          lightSparklerBtn.textContent = "Sparking…";
+        } else if (state.sparklerState === "spent") {
+          sparklerCaption.textContent =
+            "Burned down to a warm wire. Ready for New Year’s Eve.";
+          sparklerStat.textContent = "Burned out";
+          lightSparklerBtn.textContent = "Grab another sparkler";
+        } else {
+          sparklerCaption.textContent =
+            "The supermarket already switched from Christmas to New Year’s Eve, so Santa grabbed a slightly bent sparkler.";
+          sparklerStat.textContent = "Unlit";
+          lightSparklerBtn.textContent = "Light sparkler";
+        }
+      }
+
+      if (livingRoom) {
+        livingRoom.dataset.gluhwein = String(state.mugPlaced);
+        livingRoom.dataset.forgiven = String(state.forgiven);
+      }
+      if (placeMugBtn && mugStat && mugCaption) {
+        placeMugBtn.setAttribute("aria-pressed", String(state.mugPlaced));
+        placeMugBtn.textContent = state.mugPlaced
+          ? "On the stool ✓ (put cookie back)"
+          : "Fill with Glühwein & set on stool";
+        mugStat.textContent = state.mugPlaced
+          ? "Warming by the fire"
+          : "Empty (clean-ish)";
+        mugCaption.textContent = state.mugPlaced
+          ? "Much better than Thursday’s stale cookie. Still not getting the €3 deposit back."
+          : "Santa forgot to return this mug for the €3 deposit before the Weihnachtsmarkt packed up on December 23. Yours now.";
+      }
+
+      if (deliverySlip && slipStatus && stampCaption && forgiveBtn) {
+        deliverySlip.dataset.forgiven = String(state.forgiven);
+        slipStatus.textContent = state.forgiven
+          ? "Forgiven (Dec 27)"
+          : "Awaiting stamp";
+        stampCaption.textContent = state.forgiven
+          ? "Stamped and filed. Christmas 2026 can officially wrap up."
+          : "Left unwrapped beside the boxes. Stamp it so reindeer dispatch can finally close Christmas 2026.";
+        forgiveBtn.setAttribute("aria-pressed", String(state.forgiven));
+        forgiveBtn.textContent = state.forgiven
+          ? "Stamped: Forgiven ✓"
+          : "Stamp: Forgiven";
+      }
+    }
+
+    function renderAll() {
+      const count = state.unwrapped.length;
+      const allDone = count >= GIFT_IDS.length && state.forgiven;
+
+      GIFT_IDS.forEach((id) => {
+        const btn = root.querySelector(`[data-gift-btn="${id}"]`);
+        const isOpen = state.unwrapped.includes(id);
+        const isSelected = state.selected === id && isOpen;
+        const meta = GIFT_LABELS[id];
+        if (btn) {
+          btn.dataset.unwrapped = String(isOpen);
+          btn.dataset.selected = String(isSelected);
+          btn.setAttribute("aria-expanded", String(isSelected));
+          if (meta) {
+            btn.setAttribute(
+              "aria-label",
+              isOpen
+                ? `Unwrapped gift: ${meta.title}`
+                : `Wrapped gift tagged ${meta.tag}`,
+            );
+          }
+        }
+      });
+
+      if (slipBtn) {
+        const slipSelected = state.selected === "slip";
+        slipBtn.dataset.selected = String(slipSelected);
+        slipBtn.dataset.forgiven = String(state.forgiven);
+        slipBtn.setAttribute("aria-expanded", String(slipSelected));
+        slipBtn.setAttribute(
+          "aria-label",
+          state.forgiven
+            ? "North Pole delivery slip, stamped forgiven"
+            : "North Pole delivery slip, awaiting stamp",
+        );
+      }
+
+      ALL_PANELS.forEach((id) => {
+        const panel = root.querySelector(`[data-gift-panel="${id}"]`);
+        if (panel) panel.hidden = state.selected !== id;
+      });
+
+      if (trayEmpty) trayEmpty.hidden = state.selected !== null;
+      if (counterNum) counterNum.textContent = String(count);
+      if (rewrapBtn) {
+        rewrapBtn.disabled =
+          count === 0 && !state.forgiven && state.selected === null;
+      }
+      if (finaleBanner) finaleBanner.hidden = !allDone;
+
+      renderItems();
+    }
+
+    function scrollTrayOnMobile() {
+      if (window.innerWidth >= 640) return;
+      const tray = root.querySelector("[data-tray]");
+      if (tray) {
+        tray.scrollIntoView({
+          behavior: reducedMotion.matches ? "auto" : "smooth",
+          block: "center",
+        });
+      }
+    }
+
+    function activateGift(id) {
+      const btn = root.querySelector(`[data-gift-btn="${id}"]`);
+      const panel = root.querySelector(`[data-gift-panel="${id}"]`);
+      if (!btn || !panel) return;
+
+      if (unwrapTimers.has(id) || btn.classList.contains("is-unwrapping")) {
+        return;
+      }
+
+      if (state.unwrapped.includes(id)) {
+        state.selected = id;
+        saveState();
+        renderAll();
+        scrollTrayOnMobile();
+        playTone(440, 0.08, "triangle", 0.03);
+        const heading = panel.querySelector("h2")?.textContent || "Gift";
+        announce(`Viewing ${heading}.`);
+        return;
+      }
+
+      const finishOpen = () => {
+        unwrapTimers.delete(id);
+        if (!state.unwrapped.includes(id)) {
+          state.unwrapped = [...state.unwrapped, id];
+        }
+        state.selected = id;
+        saveState();
+        btn.classList.remove("is-unwrapping");
+        renderAll();
+        scrollTrayOnMobile();
+        if (!reducedMotion.matches) {
+          btn.classList.add("just-unwrapped");
+          const prevBurst = sparkBurstTimers.get(id);
+          if (prevBurst) window.clearTimeout(prevBurst);
+          const burstTimer = window.setTimeout(() => {
+            btn.classList.remove("just-unwrapped");
+            sparkBurstTimers.delete(id);
+          }, 480);
+          sparkBurstTimers.set(id, burstTimer);
+        }
+        const primaryControl =
+          panel.querySelector("[data-primary-control]") ||
+          panel.querySelector("button");
+        if (primaryControl) primaryControl.focus({ preventScroll: true });
+        const heading = panel.querySelector("h2")?.textContent || "Gift";
+        announce(
+          `Unwrapped ${heading}. ${state.unwrapped.length} of ${GIFT_IDS.length} gifts opened.`,
+        );
+      };
+
+      playPaperUnwrap();
+
+      if (reducedMotion.matches) {
+        finishOpen();
+        return;
+      }
+
+      btn.classList.add("is-unwrapping");
+      const timerId = window.setTimeout(finishOpen, 170);
+      unwrapTimers.set(id, timerId);
+    }
+
+    GIFT_IDS.forEach((id) => {
+      const btn = root.querySelector(`[data-gift-btn="${id}"]`);
+      if (btn) btn.addEventListener("click", () => activateGift(id));
+    });
+
+    if (slipBtn) {
+      slipBtn.addEventListener("click", () => {
+        state.selected = "slip";
+        saveState();
+        renderAll();
+        scrollTrayOnMobile();
+        playTone(392, 0.08, "triangle", 0.035);
+        announce("Viewing North Pole Late Delivery Slip.");
+      });
+    }
+
+    if (soundToggle) {
+      soundToggle.addEventListener("click", () => {
+        soundEnabled = !soundEnabled;
+        soundToggle.setAttribute("aria-pressed", String(soundEnabled));
+        soundToggle.textContent = soundEnabled ? "Sound: On" : "Sound: Off";
+        if (soundEnabled) {
+          playTone(659.25, 0.12, "triangle", 0.05, 0);
+          playTone(880, 0.16, "triangle", 0.05, 0.08);
+          announce("Sound effects enabled.");
+        } else {
+          announce("Sound effects muted.");
+        }
+      });
+    }
+
+    if (rewrapBtn) {
+      rewrapBtn.addEventListener("click", () => {
+        if (sparklerTimer) {
+          window.clearTimeout(sparklerTimer);
+          sparklerTimer = null;
+        }
+        unwrapTimers.forEach((t) => window.clearTimeout(t));
+        unwrapTimers.clear();
+        sparkBurstTimers.forEach((t) => window.clearTimeout(t));
+        sparkBurstTimers.clear();
+        GIFT_IDS.forEach((id) => {
+          const btn = root.querySelector(`[data-gift-btn="${id}"]`);
+          if (btn) btn.classList.remove("is-unwrapping", "just-unwrapped");
+        });
+        emptyDoorBtns.forEach((b) => delete b.dataset.poked);
+        state = defaultState();
+        saveState();
+        renderAll();
+        announce("All four gifts re-wrapped on the rug.");
+        const firstBox = root.querySelector('[data-gift-btn="chocolate"]');
+        if (firstBox) firstBox.focus({ preventScroll: true });
+      });
+    }
+
+    if (biteChocoBtn) {
+      biteChocoBtn.addEventListener("click", () => {
+        state.bites = state.bites >= 3 ? 0 : state.bites + 1;
+        saveState();
+        renderItems();
+        playCrunch();
+        announce(CHOCO_CAPTIONS[state.bites]);
+      });
+    }
+
+    emptyDoorBtns.forEach((doorBtn) => {
+      doorBtn.addEventListener("click", () => {
+        emptyDoorBtns.forEach((b) => delete b.dataset.poked);
+        doorBtn.dataset.poked = "true";
+        state.pokedDoorNote = doorBtn.dataset.doorNote || "Empty plastic mold.";
+        renderItems();
+        playTone(310, 0.06, "triangle", 0.03);
+        announce(state.pokedDoorNote);
+      });
+    });
+
+    if (door27Btn) {
+      door27Btn.addEventListener("click", () => {
+        state.pokedDoorNote = "";
+        emptyDoorBtns.forEach((b) => delete b.dataset.poked);
+        if (state.door27State === "closed") {
+          state.door27State = "open";
+          playNoiseBurst(0.08, 1600, 0.06);
+          playTone(784, 0.14, "triangle", 0.05, 0.05);
+          announce(
+            "Door 27 peeled open: found one slightly dusty Gewürzspekulatius.",
+          );
+        } else if (state.door27State === "open") {
+          state.door27State = "eaten";
+          playCrunch();
+          announce("Ate the Door 27 Spekulatius. All doors are now empty.");
+        } else {
+          state.door27State = "closed";
+          playTone(440, 0.09, "triangle", 0.04);
+          announce("Door 27 taped shut again.");
+        }
+        saveState();
+        renderItems();
+      });
+    }
+
+    if (lightSparklerBtn) {
+      lightSparklerBtn.addEventListener("click", () => {
+        if (sparklerTimer) {
+          window.clearTimeout(sparklerTimer);
+          sparklerTimer = null;
+        }
+        if (state.sparklerState === "spent") {
+          state.sparklerState = "unlit";
+          saveState();
+          renderItems();
+          announce("Fresh Silvester sparkler ready.");
+          return;
+        }
+        state.sparklerState = "lit";
+        saveState();
+        renderItems();
+        playSparklerFzz();
+        announce("Silvester sparkler lit.");
+        sparklerTimer = window.setTimeout(() => {
+          sparklerTimer = null;
+          state.sparklerState = "spent";
+          saveState();
+          renderItems();
+          announce("Sparkler burned down to the wire.");
+        }, 2600);
+      });
+    }
+
+    if (placeMugBtn) {
+      placeMugBtn.addEventListener("click", () => {
+        state.mugPlaced = !state.mugPlaced;
+        saveState();
+        renderItems();
+        playTone(state.mugPlaced ? 587.33 : 440, 0.16, "triangle", 0.05);
+        announce(
+          state.mugPlaced
+            ? "Unreturned market mug filled with Glühwein and placed on the living room stool."
+            : "Stale cookie put back on the stool.",
+        );
+      });
+    }
+
+    if (forgiveBtn) {
+      forgiveBtn.addEventListener("click", () => {
+        state.forgiven = !state.forgiven;
+        saveState();
+        renderAll();
+        if (state.forgiven) {
+          playStampThud();
+          if (state.unwrapped.length >= GIFT_IDS.length) {
+            announce(
+              "Late delivery stamped forgiven. Christmas 2026 is officially closed.",
+            );
+          } else {
+            announce("Late delivery stamped forgiven for December 27.");
+          }
+        } else {
+          announce("Forgiven stamp removed.");
+        }
+      });
+    }
+
+    renderAll();
+  }
+</script>
