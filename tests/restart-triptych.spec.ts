@@ -15,7 +15,7 @@ test.describe("restart triptych", () => {
       await expect(page.locator("main")).toHaveCount(1);
       await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
         "href",
-        `https://taegli.ch${route}`,
+        `https://taegli.ch${route}/`,
       );
 
       const dimensions = await page.evaluate(() => ({

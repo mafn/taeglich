@@ -70,7 +70,7 @@ test.describe("Accessibility & SEO", () => {
   });
 
   test("Pages have exactly one visible h1", async ({ page }) => {
-    const pagesToCheck = ["/about", "/archive", "/404"];
+    const pagesToCheck = ["/", "/about", "/archive", "/404"];
 
     for (const path of pagesToCheck) {
       await page.goto(path);
