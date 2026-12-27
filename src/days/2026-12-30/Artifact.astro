@@ -1,0 +1,304 @@
+---
+const stopBraille = "⠎⠞⠕⠏";
+const brailleCells = Array.from(stopBraille, (cell) => {
+  const pattern = cell.codePointAt(0)! - 0x2800;
+  // Braille numbers each column from top to bottom. CSS lays out rows first.
+  return [1, 4, 2, 5, 3, 6].map((dot) => Boolean(pattern & (1 << (dot - 1))));
+});
+---
+
+<section class="haltewunsch" lang="de" aria-labelledby="stop-title">
+  <h1 class="sr-only" id="stop-title">Haltewunsch</h1>
+  <div class="fixture">
+    <div class="indicator">
+      <div class="indicator-glass" aria-hidden="true">
+        <span class="indicator-letters">Wagen hält</span>
+      </div>
+      <span class="sr-only" role="status"></span>
+    </div>
+
+    <div class="mount">
+      <div class="housing">
+        <button
+          class="stop-button"
+          type="button"
+          aria-label="STOP – Haltewunsch"
+        >
+          <span class="stop-label" aria-hidden="true">STOP</span>
+          <span class="braille" aria-hidden="true">
+            {
+              brailleCells.map((dots) => (
+                <span class="braille-cell">
+                  {dots.map((raised) => (
+                    <span class:list={["dot", { raised }]} />
+                  ))}
+                </span>
+              ))
+            }
+          </span>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const completedKey = "taeglich:completed:2026-12-30";
+  const panel = document.querySelector<HTMLElement>(".haltewunsch");
+  const stop = panel?.querySelector<HTMLButtonElement>(".stop-button");
+  const status = panel?.querySelector<HTMLElement>('[role="status"]');
+
+  if (panel && stop && status) {
+    stop.addEventListener(
+      "click",
+      () => {
+        panel.dataset.requested = "true";
+        status.textContent = "Wagen hält";
+        try {
+          window.localStorage.setItem(completedKey, "1");
+        } catch {
+          // The sign still lights up when storage is unavailable.
+        }
+      },
+      { once: true },
+    );
+  }
+</script>
+
+<style>
+  .haltewunsch {
+    display: grid;
+    min-height: 100svh;
+    place-items: center;
+    overflow: clip;
+    padding: 1.75rem 1rem;
+    background: radial-gradient(
+      ellipse at 44% 34%,
+      #484f4c 0,
+      #2d3636 55%,
+      #202829 100%
+    );
+  }
+
+  .fixture {
+    display: grid;
+    width: min(100%, 16rem);
+    justify-items: center;
+    gap: clamp(2.4rem, 9svh, 5rem);
+  }
+
+  .mount {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .mount::before {
+    position: absolute;
+    z-index: -1;
+    inset: -1.6rem 16% -100svh;
+    border-radius: 0.18rem 0.18rem 0 0;
+    background: linear-gradient(
+      90deg,
+      #92701e,
+      #bf961f 12%,
+      #e6ba2b 34%,
+      #e0ad20 63%,
+      #a47a13 93%,
+      #81601a
+    );
+    box-shadow: 4px 6px 12px #17232480;
+    content: "";
+  }
+
+  .housing {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: clamp(5rem, 22vw, 6.4rem);
+    height: clamp(12rem, 51svh, 18rem);
+    border: 1px solid #0e4944;
+    border-radius: 0.45rem / 0.55rem;
+    background:
+      linear-gradient(180deg, #d1f6e655 0, transparent 6% 96%, #1f887477),
+      linear-gradient(
+        90deg,
+        #337768,
+        #0d7869 9%,
+        #0c8b7b 28%,
+        #077564 82%,
+        #07534b
+      );
+    box-shadow:
+      inset 1px 2px 2px #c7eee2a3,
+      inset -2px -2px 4px #063e3c9c,
+      3px 4px 0 #154c43,
+      6px 8px 13px #122c2a8c;
+  }
+
+  .housing::before,
+  .housing::after {
+    position: absolute;
+    left: calc(50% - 5px);
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background:
+      linear-gradient(43deg, transparent 43%, #141a19 44% 57%, transparent 58%),
+      linear-gradient(155deg, #5f665e, #282f2b 54%, #3b4e45);
+    box-shadow:
+      0 0 0 2px #084842,
+      0 1px 0 2px #7bb9a773;
+    content: "";
+  }
+
+  .housing::before {
+    top: 0.7rem;
+  }
+
+  .housing::after {
+    bottom: 0.7rem;
+  }
+
+  .indicator {
+    display: grid;
+    width: 100%;
+    padding: 0.59rem 0.7rem 0.47rem;
+    border: 1px solid #3c4441;
+    border-radius: 0.32rem;
+    background: linear-gradient(168deg, #939085, #77766a 51%, #56574d);
+    box-shadow:
+      inset 0 2px 2px #b8b8a482,
+      inset 0 -2px 1px #343b37,
+      -1px 5px 0 #333c37,
+      -2px 10px 16px #17222291;
+    transform: perspective(35rem) rotateX(-8deg) rotateZ(-1.4deg);
+  }
+
+  .indicator-glass {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: grid;
+    min-height: 2.85rem;
+    place-items: center;
+    border: 1px solid #423832;
+    border-radius: 0.24rem;
+    background: linear-gradient(168deg, #e1cac023, transparent 46%), #392e2d;
+    box-shadow:
+      inset 0 2px 6px #1e1514d9,
+      0 1px #b4b2a25c;
+  }
+
+  .indicator-glass::before {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background:
+      repeating-linear-gradient(90deg, #ffc5a20b 0 1px, transparent 1px 3px),
+      radial-gradient(ellipse at 29% 56%, #f97558c9, transparent 57%),
+      radial-gradient(ellipse at 74% 59%, #f58b67b8, transparent 55%),
+      linear-gradient(180deg, #462529, #923d3c 55%, #542c2c);
+    box-shadow: inset 0 0 9px 2px #462b2ba8;
+    opacity: 0;
+    transition: opacity 160ms ease-out;
+    content: "";
+  }
+
+  .indicator-letters {
+    color: #87706c;
+    font:
+      700 clamp(1.25rem, 6vw, 1.85rem)/1.15 Arial,
+      sans-serif;
+    letter-spacing: 0.025em;
+    text-align: center;
+    transform: scaleX(0.94);
+    transition:
+      color 160ms ease-out,
+      text-shadow 160ms ease-out;
+  }
+
+  [data-requested="true"] .indicator-glass::before {
+    opacity: 1;
+  }
+
+  [data-requested="true"] .indicator-letters {
+    color: #ffc0ae;
+    text-shadow:
+      0 0 2px #fff3d4,
+      0 0 6px #ff916b,
+      0 0 13px #fa4f44;
+  }
+
+  .stop-button {
+    display: grid;
+    width: 70%;
+    aspect-ratio: 1;
+    place-content: center;
+    justify-items: center;
+    gap: 0.34rem;
+    border: 1px solid #625533;
+    border-radius: 0.17rem;
+    background:
+      radial-gradient(ellipse at 35% 20%, #f5e4ad 0%, transparent 65%),
+      linear-gradient(160deg, #e8d39b, #d8be7f 65%, #caad69);
+    box-shadow:
+      0 0 0 2px #163c32,
+      0 2px 1px 1px #172e28,
+      inset 1px 2px 2px #faf0cbd9,
+      inset -1px -2px 2px #8f774a8c;
+    color: #28271e;
+    font:
+      700 clamp(0.75rem, 3vw, 0.96rem)/1 Arial,
+      sans-serif;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .stop-label {
+    letter-spacing: 0.1em;
+    text-indent: 0.1em;
+  }
+
+  .stop-button:active {
+    transform: translateY(1px);
+    box-shadow:
+      0 0 0 2px #163c32,
+      inset 0 2px 4px #856a41ad;
+  }
+
+  .stop-button:focus-visible {
+    outline: 2px solid #fff3bb;
+    outline-offset: 4px;
+  }
+
+  .braille {
+    display: flex;
+    gap: 3px;
+  }
+
+  .braille-cell {
+    display: grid;
+    grid-template-columns: repeat(2, 3.5px);
+    grid-template-rows: repeat(3, 3.5px);
+    gap: 2px;
+  }
+
+  .raised {
+    border-radius: 50%;
+    background: radial-gradient(
+      circle at 30% 25%,
+      #fff0c1,
+      #e2c793 38%,
+      #b6965b 71%,
+      #8e733f
+    );
+    box-shadow: 0 0.6px 0.5px #806331a6;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .indicator-glass::before,
+    .indicator-letters {
+      transition: none;
+    }
+  }
+</style>
