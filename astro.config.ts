@@ -15,17 +15,24 @@ export default defineConfig({
   },
   integrations: [
     sitemap({
-      customPages: [
-        "https://taegli.ch/doppelkopf/classic/",
-        "https://taegli.ch/doppelkopf/tournament/",
-        "https://taegli.ch/doppelkopf/oblivious/",
-      ],
-      filter: (page) =>
-        page !== "https://taegli.ch/today/" &&
-        page !== "https://taegli.ch/404/" &&
-        page !== "https://taegli.ch/imprint/" &&
-        page !== "https://taegli.ch/privacy/" &&
-        page !== "https://taegli.ch/acknowledgements/",
+      filter: (page) => {
+        if (
+          page === "https://taegli.ch/today/" ||
+          page === "https://taegli.ch/404/" ||
+          page === "https://taegli.ch/imprint/" ||
+          page === "https://taegli.ch/privacy/" ||
+          page === "https://taegli.ch/acknowledgements/"
+        ) {
+          return false;
+        }
+        const dayMatch = page.match(/\/d\/(\d{4}-\d{2}-\d{2})\/$/);
+        if (dayMatch) {
+          const now = new Date();
+          const todayStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+          return dayMatch[1] <= todayStr;
+        }
+        return true;
+      },
     }),
   ],
   env: {

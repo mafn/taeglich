@@ -1,9 +1,10 @@
 ---
-import { getPublishedDays } from "../lib/days";
+import { getReleasedDays, getShippedDays } from "../lib/days";
 
-const days = getPublishedDays();
-const availableDates = days.map((d) => d.date);
-const latestDay = days[0]?.date;
+const shipped = getShippedDays();
+const released = getReleasedDays();
+const availableDates = shipped.map((d) => d.date);
+const latestDay = released[0]?.date ?? shipped[0]?.date;
 ---
 
 <div class="mx-auto max-w-2xl px-4 py-12">

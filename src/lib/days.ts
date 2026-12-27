@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import type { DayMeta } from "../types";
 
-export interface PublishedDay extends DayMeta {
+export interface ShippedDay extends DayMeta {
   date: string;
 }
 
@@ -13,12 +13,22 @@ export function getTodayString(now = new Date()): string {
   return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
 }
 
+export function filterReleasedDays<T extends { date: string }>(
+  days: T[],
+  todayStr: string,
+): T[] {
+  return days.filter((day) => day.date <= todayStr);
+}
+
 /**
  * Returns all non-draft days that have an Artifact.astro file without
  * importing Artifact.astro modules (preventing Astro/Vite from bundling
  * every artifact's CSS into pages that only list metadata).
+ *
+ * Includes pre-staged future dates so client-side `/today/` resolution can
+ * unlock a prepared artifact on the visitor's local date without a rebuild.
  */
-export function getAllShippedDays(): PublishedDay[] {
+export function getShippedDays(): ShippedDay[] {
   return Object.keys(metas)
     .map((metaPath) => {
       const date = metaPath.split("/").at(-2)!;
@@ -36,12 +46,9 @@ export function getAllShippedDays(): PublishedDay[] {
 }
 
 /**
- * Returns shipped days up to the current build date (falling back to all
- * shipped days if every artifact is scheduled in the future).
+ * Returns only shipped days whose date is on or before the build date.
+ * Used for public discovery lists (homepage, archive, RSS, sitemap).
  */
-export function getPublishedDays(now = new Date()): PublishedDay[] {
-  const all = getAllShippedDays();
-  const todayStr = getTodayString(now);
-  const released = all.filter((day) => day.date <= todayStr);
-  return released.length > 0 ? released : all;
+export function getReleasedDays(now = new Date()): ShippedDay[] {
+  return filterReleasedDays(getShippedDays(), getTodayString(now));
 }

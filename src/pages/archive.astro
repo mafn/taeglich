@@ -1,18 +1,13 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { getPublishedDays } from "../lib/days";
-import {
-  SITE_URL,
-  WEBSITE_ID,
-  getAuthorEntity,
-  toCanonicalUrl,
-} from "../lib/site";
+import { getReleasedDays } from "../lib/days";
+import { SITE_URL, WEBSITE_ID, toCanonicalUrl } from "../lib/site";
 
-const days = getPublishedDays();
+const days = getReleasedDays();
 const canonicalURL = toCanonicalUrl("/archive/", Astro.site);
 
 const description =
-  "Complete chronological archive of taeglich daily digital artifacts: small browser games, puzzles, terminal toys, and interactive web experiments, frozen in time.";
+  "Complete chronological archive of taeglich digital artifacts: small browser games, puzzles, terminal toys, and web experiments, frozen in time.";
 
 const structuredData = {
   "@context": "https://schema.org",
@@ -21,7 +16,6 @@ const structuredData = {
   description,
   url: canonicalURL.href,
   isPartOf: { "@id": WEBSITE_ID },
-  author: getAuthorEntity(),
   mainEntity: {
     "@type": "ItemList",
     numberOfItems: days.length,
@@ -30,7 +24,7 @@ const structuredData = {
       position: idx + 1,
       url: `${SITE_URL}/d/${day.date}/`,
       name: day.title,
-      description: day.description,
+      ...(day.description ? { description: day.description } : {}),
     })),
   },
 };
@@ -49,13 +43,28 @@ const structuredData = {
       <p class="mt-2 text-lg text-gray-600">
         Daily digital artifacts. One per day. Frozen in time.
       </p>
-      <p class="mt-3 font-mono text-xs text-gray-500">
-        Looking for the evolving card game?{" "}
+      <p
+        class="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs text-gray-500"
+      >
+        <a
+          href="/about/"
+          class="text-gray-700 underline underline-offset-4 hover:text-gray-900"
+        >
+          About
+        </a>
+        <span aria-hidden="true">·</span>
         <a
           href="/doppelkopf/"
-          class="text-gray-900 underline underline-offset-4 hover:text-gray-600"
+          class="text-gray-700 underline underline-offset-4 hover:text-gray-900"
         >
-          Play Täglich Doppelkopf →
+          Doppelkopf
+        </a>
+        <span aria-hidden="true">·</span>
+        <a
+          href="/rss.xml"
+          class="text-gray-700 underline underline-offset-4 hover:text-gray-900"
+        >
+          RSS
         </a>
       </p>
     </header>
@@ -83,11 +92,6 @@ const structuredData = {
                 {day.description && (
                   <p class="mt-1 text-sm leading-relaxed text-gray-600">
                     {day.description}
-                  </p>
-                )}
-                {day.tags && day.tags.length > 0 && (
-                  <p class="mt-1.5 font-mono text-xs text-gray-500">
-                    {day.tags.join(" · ")}
                   </p>
                 )}
               </a>

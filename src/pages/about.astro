@@ -1,15 +1,10 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import {
-  REPO_URL,
-  WEBSITE_ID,
-  getAuthorEntity,
-  toCanonicalUrl,
-} from "../lib/site";
+import { REPO_URL, WEBSITE_ID, toCanonicalUrl } from "../lib/site";
 
 const canonicalURL = toCanonicalUrl("/about/", Astro.site);
 const description =
-  "About taeglich (taegli.ch): a daily practice of shipping small, finished web artifacts — frozen in time, local-only, and built for accessibility and performance.";
+  "About taeglich (taegli.ch): a practice of shipping small, finished web artifacts — frozen in time, local-only, and built for accessibility and performance.";
 
 const structuredData = {
   "@context": "https://schema.org",
@@ -18,7 +13,6 @@ const structuredData = {
   description,
   url: canonicalURL.href,
   isPartOf: { "@id": WEBSITE_ID },
-  author: getAuthorEntity(),
 };
 ---
 

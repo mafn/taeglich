@@ -8,7 +8,6 @@ import {
   DEFAULT_OG_IMAGE,
   SITE_URL,
   WEBSITE_ID,
-  getAuthorEntity,
   toCanonicalUrl,
 } from "../lib/site";
 
@@ -30,7 +29,6 @@ const structuredData = {
   genre: "Card Game",
   playMode: "SinglePlayer",
   isPartOf: { "@id": WEBSITE_ID },
-  author: getAuthorEntity(),
   offers: {
     "@type": "Offer",
     price: "0",
@@ -176,7 +174,7 @@ const structuredData = {
         <Classic rulesetKind="standard" showLinks={false} headingLevel="h2" />
       </div>
       <div id="mode-tournament" class="game-mode-wrapper dkhub__mode--hidden">
-        <Tournament />
+        <Tournament headingLevel="h2" />
       </div>
 
       <button id="exitGame" type="button" class="dkhub__exit-btn"

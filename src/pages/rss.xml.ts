@@ -1,5 +1,5 @@
 import type { APIRoute } from "astro";
-import { getPublishedDays } from "../lib/days";
+import { getReleasedDays } from "../lib/days";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "../lib/site";
 
 function escapeXml(value: string): string {
@@ -12,7 +12,7 @@ function escapeXml(value: string): string {
 }
 
 export const GET: APIRoute = () => {
-  const days = getPublishedDays();
+  const days = getReleasedDays();
   const lastBuildDate = days[0]
     ? new Date(`${days[0].date}T00:00:00Z`).toUTCString()
     : new Date().toUTCString();

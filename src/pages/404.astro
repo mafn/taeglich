@@ -1,8 +1,8 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { getPublishedDays } from "../lib/days";
+import { getReleasedDays } from "../lib/days";
 
-const days = getPublishedDays();
+const days = getReleasedDays();
 const latestDay = days[0]?.date;
 ---
 

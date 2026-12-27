@@ -1,19 +1,15 @@
-import { PUBLIC_IMPRINT_NAME } from "astro:env/client";
-
 export const SITE_NAME = "taeglich";
 export const SITE_DOMAIN = "taegli.ch";
 export const SITE_URL = "https://taegli.ch";
-export const SITE_TAGLINE =
-  "Daily digital artifacts. One per day. Frozen in time.";
+export const SITE_TAGLINE = "One page. One date. One mood.";
 export const SITE_DESCRIPTION =
-  "taeglich (taegli.ch) is a daily practice of shipping small, finished web artifacts — browser games, puzzles, terminal toys, and interactive experiments, frozen in time.";
+  "taeglich (taegli.ch) is a collection of small, finished web artifacts — one page per date, frozen in time.";
 export const DEFAULT_OG_IMAGE = "/og-default.png";
 export const DEFAULT_OG_IMAGE_ALT =
   "taeglich (taegli.ch) — Daily digital artifacts. One per day. Frozen in time.";
 export const REPO_URL = "https://github.com/mafn/taeglich";
 
 export const WEBSITE_ID = `${SITE_URL}/#website`;
-export const AUTHOR_ID = `${SITE_URL}/#author`;
 
 /**
  * Ensures canonical paths use trailing slashes consistently (matching static
@@ -42,15 +38,6 @@ export function formatTitle(title?: string): string {
   return `${title} — ${SITE_NAME}`;
 }
 
-export function getAuthorEntity() {
-  return {
-    "@type": "Person",
-    "@id": AUTHOR_ID,
-    name: PUBLIC_IMPRINT_NAME,
-    sameAs: [REPO_URL],
-  };
-}
-
 export function getWebsiteEntity() {
   return {
     "@type": "WebSite",
@@ -60,6 +47,5 @@ export function getWebsiteEntity() {
     url: `${SITE_URL}/`,
     description: SITE_DESCRIPTION,
     inLanguage: "en",
-    author: { "@id": AUTHOR_ID },
   };
 }

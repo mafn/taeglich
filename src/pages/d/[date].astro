@@ -1,11 +1,9 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { getAllShippedDays } from "../../lib/days";
 import {
   SITE_NAME,
   SITE_URL,
   WEBSITE_ID,
-  getAuthorEntity,
   toCanonicalUrl,
 } from "../../lib/site";
 
@@ -14,7 +12,6 @@ import type { DayMeta } from "../../types";
 export async function getStaticPaths() {
   const metas = import.meta.glob("../../days/*/meta.ts", { eager: true });
   const artifacts = import.meta.glob("../../days/*/Artifact.astro");
-  const shipped = getAllShippedDays();
 
   return Object.keys(metas).flatMap((path) => {
     const date = path.split("/").at(-2);
@@ -26,28 +23,18 @@ export async function getStaticPaths() {
 
     // Cast the module default export to DayMeta
     const metaModule = metas[path] as { default: DayMeta };
-    const idx = shipped.findIndex((d) => d.date === date);
-    const nextDay = idx > 0 ? shipped[idx - 1] : undefined;
-    const prevDay =
-      idx >= 0 && idx < shipped.length - 1 ? shipped[idx + 1] : undefined;
 
     return {
       params: { date },
       props: {
         meta: metaModule.default,
-        prevDay: prevDay
-          ? { date: prevDay.date, title: prevDay.title }
-          : undefined,
-        nextDay: nextDay
-          ? { date: nextDay.date, title: nextDay.title }
-          : undefined,
       },
     };
   });
 }
 
 const { date } = Astro.params;
-const { meta, prevDay, nextDay } = Astro.props;
+const { meta } = Astro.props;
 
 // Load artifacts here (non-eager to keep bundles split)
 const artifacts = import.meta.glob("../../days/*/Artifact.astro");
@@ -62,28 +49,18 @@ const { default: Artifact } = (await ArtifactLoader()) as any;
 
 const title = meta.title || `Artifact ${date}`;
 const canonicalURL = toCanonicalUrl(`/d/${date}/`, Astro.site);
-const isGame = meta.tags?.includes("game");
 
 const structuredData = {
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": isGame ? ["CreativeWork", "VideoGame"] : "CreativeWork",
+      "@type": "CreativeWork",
       name: title,
-      headline: title,
-      description: meta.description,
+      ...(meta.description ? { description: meta.description } : {}),
       url: canonicalURL.href,
       datePublished: date,
-      inLanguage: date === "2026-07-21" ? "de" : "en",
-      keywords: meta.tags?.join(", "),
+      inLanguage: meta.lang ?? "en",
       isPartOf: { "@id": WEBSITE_ID },
-      author: getAuthorEntity(),
-      ...(isGame
-        ? {
-            applicationCategory: "GameApplication",
-            operatingSystem: "Web Browser",
-          }
-        : {}),
     },
     {
       "@type": "BreadcrumbList",
@@ -116,14 +93,10 @@ const structuredData = {
   title={title}
   description={meta.description}
   image={meta.ogImage}
-  ogType="article"
-  publishedTime={date}
   canonicalURL={canonicalURL}
   shellMode={meta.shellMode}
   renderH1={meta.renderH1}
   jsonLd={structuredData}
-  prevDay={prevDay}
-  nextDay={nextDay}
 >
   <Artifact />
 </BaseLayout>

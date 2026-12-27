@@ -1,27 +1,20 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { getPublishedDays } from "../lib/days";
+import { getReleasedDays } from "../lib/days";
 import {
   SITE_DESCRIPTION,
   SITE_NAME,
-  getAuthorEntity,
   getWebsiteEntity,
   toCanonicalUrl,
 } from "../lib/site";
 
-const days = getPublishedDays();
+const days = getReleasedDays();
 const latestDay = days[0];
-
-if (!latestDay) {
-  throw new Error("No published days found!");
-}
-
-const recentDays = days.slice(1, 7);
 const canonicalURL = toCanonicalUrl("/", Astro.site);
 
 const structuredData = {
   "@context": "https://schema.org",
-  "@graph": [getWebsiteEntity(), getAuthorEntity()],
+  ...getWebsiteEntity(),
 };
 ---
 
@@ -32,215 +25,103 @@ const structuredData = {
   renderH1={false}
   jsonLd={structuredData}
 >
-  <div class="mx-auto max-w-3xl px-4 py-12 sm:py-16">
+  <div class="mx-auto flex max-w-xl flex-col px-4 py-14 sm:py-20">
     <header class="mb-12">
-      <p
-        class="mb-3 font-mono text-xs tracking-[0.28em] text-gray-500 uppercase"
+      <div
+        class="mb-6 flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-gray-500"
       >
-        taegli.ch
-      </p>
-      <h1 class="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
-        One finished digital artifact, one day at a time.
+        <span>taegli.ch</span>
+        <nav aria-label="Quick links" class="flex items-center gap-3">
+          <a href="/today/" class="hover:text-gray-900 hover:underline">today</a
+          >
+          <span aria-hidden="true">·</span>
+          <a href="/archive/" class="hover:text-gray-900 hover:underline"
+            >archive</a
+          >
+          <span aria-hidden="true">·</span>
+          <a href="/doppelkopf/" class="hover:text-gray-900 hover:underline"
+            >doppelkopf</a
+          >
+        </nav>
+      </div>
+
+      <h1
+        class="text-3xl font-semibold tracking-tight text-gray-900 sm:text-4xl"
+      >
+        One page. One date. One mood.
       </h1>
-      <p
-        class="mt-4 max-w-2xl text-base leading-relaxed text-gray-600 sm:text-lg"
-      >
-        taeglich is a personal practice of shipping small, self-contained web
-        pieces — browser games, puzzles, terminal toys, and quiet experiments.
-        Each artifact belongs to a date and stays frozen once shipped.
+      <p class="mt-3 text-base leading-relaxed text-gray-600">
+        Sometimes useful. Sometimes pointless. Always finished, then frozen.
       </p>
     </header>
 
-    <section aria-labelledby="latest-heading" class="mb-10">
-      <div
-        class="rounded-2xl border border-gray-200 bg-white p-6 shadow-xs sm:p-8"
-      >
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <p
-            id="latest-heading"
-            class="font-mono text-xs font-semibold tracking-widest text-gray-500 uppercase"
-          >
-            Latest Artifact
-          </p>
-          <time
-            datetime={latestDay.date}
-            class="font-mono text-xs text-gray-500"
-          >
-            {latestDay.date}
-          </time>
-        </div>
-
-        <h2 class="mt-3 text-2xl font-semibold tracking-tight text-gray-900">
-          <a
-            href={`/d/${latestDay.date}/`}
-            class="hover:underline focus-visible:underline"
-          >
-            {latestDay.title}
-          </a>
-        </h2>
-
-        {
-          latestDay.description && (
-            <p class="mt-2 text-base leading-relaxed text-gray-600">
-              {latestDay.description}
-            </p>
-          )
-        }
-
-        {
-          latestDay.tags && latestDay.tags.length > 0 && (
-            <ul
-              class="mt-4 flex flex-wrap gap-2"
-              aria-label="Latest artifact tags"
+    {
+      latestDay ? (
+        <section
+          aria-labelledby="latest-heading"
+          class="border-y border-gray-200 py-8"
+        >
+          <div class="flex items-baseline justify-between gap-4">
+            <p
+              id="latest-heading"
+              class="font-mono text-xs tracking-widest text-gray-500 uppercase"
             >
-              {latestDay.tags.map((tag) => (
-                <li class="rounded-full border border-gray-200 px-2.5 py-0.5 font-mono text-xs text-gray-600">
-                  {tag}
-                </li>
-              ))}
-            </ul>
-          )
-        }
+              Latest
+            </p>
+            <time
+              datetime={latestDay.date}
+              class="font-mono text-xs text-gray-500"
+            >
+              {latestDay.date}
+            </time>
+          </div>
 
-        <div class="mt-6 flex flex-wrap items-center gap-3">
-          <a
-            href={`/d/${latestDay.date}/`}
-            class="inline-flex items-center rounded-lg bg-gray-900 px-4 py-2 font-mono text-sm font-semibold text-white transition-colors hover:bg-gray-800"
-          >
-            Open latest artifact →
-          </a>
-          <a
-            href="/today/"
-            class="inline-flex items-center rounded-lg border border-gray-200 px-3.5 py-2 font-mono text-sm text-gray-700 transition-colors hover:border-gray-900 hover:text-gray-900"
-          >
-            Jump to /today
-          </a>
-        </div>
-      </div>
-    </section>
+          <h2 class="mt-3 text-2xl font-medium tracking-tight text-gray-900">
+            <a href={`/d/${latestDay.date}/`} class="hover:underline">
+              {latestDay.title}
+            </a>
+          </h2>
 
-    <section
-      aria-labelledby="doppelkopf-heading"
-      class="mb-12 rounded-2xl border border-gray-200 bg-gray-50/70 p-6 sm:p-7"
+          <p class="mt-5">
+            <a
+              href={`/d/${latestDay.date}/`}
+              class="inline-flex items-center rounded-md bg-gray-900 px-4 py-2 font-mono text-sm text-white transition-colors hover:bg-gray-800"
+            >
+              Open latest artifact →
+            </a>
+          </p>
+        </section>
+      ) : (
+        <section class="border-y border-gray-200 py-8">
+          <p class="text-sm text-gray-600">
+            No artifacts released yet. Check the{" "}
+            <a
+              href="/archive/"
+              class="text-gray-900 underline underline-offset-4"
+            >
+              archive
+            </a>
+            .
+          </p>
+        </section>
+      )
+    }
+
+    <nav
+      aria-label="More"
+      class="mt-8 flex flex-wrap items-center gap-x-3 gap-y-2 font-mono text-xs text-gray-600"
     >
-      <div class="flex flex-wrap items-baseline justify-between gap-2">
-        <p
-          class="font-mono text-xs font-semibold tracking-widest text-gray-500 uppercase"
-        >
-          Evolving Side Project
-        </p>
-        <span class="font-mono text-xs text-gray-500">local-only · free</span>
-      </div>
-      <h2
-        id="doppelkopf-heading"
-        class="mt-2 text-xl font-semibold tracking-tight text-gray-900"
-      >
-        <a href="/doppelkopf/" class="hover:underline">Täglich Doppelkopf</a>
-      </h2>
-      <p class="mt-2 text-sm leading-relaxed text-gray-600 sm:text-base">
-        Unlike the frozen daily archive, the Doppelkopf hub keeps evolving: play
-        German Doppelkopf against bots in your browser with Classic, Tournament,
-        or Oblivious tables — no accounts, no tracking.
-      </p>
-      <div
-        class="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-xs"
-      >
-        <a
-          href="/doppelkopf/"
-          class="font-semibold text-gray-900 underline underline-offset-4 hover:text-gray-600"
-        >
-          Open Doppelkopf hub →
-        </a>
-        <a
-          href="/doppelkopf/classic/"
-          class="text-gray-700 underline underline-offset-4 hover:text-gray-900"
-        >
-          Classic
-        </a>
-        <a
-          href="/doppelkopf/tournament/"
-          class="text-gray-700 underline underline-offset-4 hover:text-gray-900"
-        >
-          Tournament
-        </a>
-        <a
-          href="/doppelkopf/oblivious/"
-          class="text-gray-700 underline underline-offset-4 hover:text-gray-900"
-        >
-          Oblivious
-        </a>
-      </div>
-    </section>
-
-    <section
-      aria-labelledby="recent-heading"
-      class="border-t border-gray-100 pt-10"
-    >
-      <div class="mb-6 flex items-baseline justify-between gap-4">
-        <h2
-          id="recent-heading"
-          class="font-mono text-xs font-semibold tracking-widest text-gray-500 uppercase"
-        >
-          Recent Artifacts
-        </h2>
-        <a
-          href="/archive/"
-          class="font-mono text-xs text-gray-700 underline underline-offset-4 hover:text-gray-900"
-        >
-          All {days.length} artifacts →
-        </a>
-      </div>
-
-      <ul class="space-y-5">
-        {
-          recentDays.map((day) => (
-            <li>
-              <a
-                href={`/d/${day.date}/`}
-                class="group block border-l-2 border-gray-100 pl-4 transition-colors hover:border-gray-900"
-              >
-                <time
-                  datetime={day.date}
-                  class="font-mono text-xs text-gray-500"
-                >
-                  {day.date}
-                </time>
-                <h3 class="text-base font-medium text-gray-900 group-hover:underline">
-                  {day.title}
-                </h3>
-                {day.description && (
-                  <p class="mt-0.5 text-sm text-gray-600">{day.description}</p>
-                )}
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-
-      <div
-        class="mt-8 flex flex-wrap items-center gap-4 border-t border-gray-100 pt-6 font-mono text-xs text-gray-600"
-      >
-        <a
-          href="/archive/"
-          class="text-gray-900 underline underline-offset-4 hover:text-gray-600"
-        >
-          Browse full archive
-        </a>
-        <span aria-hidden="true">•</span>
-        <a
-          href="/about/"
-          class="text-gray-900 underline underline-offset-4 hover:text-gray-600"
-        >
-          About taeglich
-        </a>
-        <span aria-hidden="true">•</span>
-        <a
-          href="/rss.xml"
-          class="text-gray-900 underline underline-offset-4 hover:text-gray-600"
-        >
-          RSS feed
-        </a>
-      </div>
-    </section>
+      <a href="/archive/" class="hover:text-gray-900 hover:underline">
+        Previous days ({days.length})
+      </a>
+      <span aria-hidden="true">·</span>
+      <a href="/doppelkopf/" class="hover:text-gray-900 hover:underline">
+        Doppelkopf
+      </a>
+      <span aria-hidden="true">·</span>
+      <a href="/about/" class="hover:text-gray-900 hover:underline">About</a>
+      <span aria-hidden="true">·</span>
+      <a href="/rss.xml" class="hover:text-gray-900 hover:underline">RSS</a>
+    </nav>
   </div>
 </BaseLayout>
