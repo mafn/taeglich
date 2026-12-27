@@ -2,6 +2,7 @@ export interface DayMeta {
   title: string;
   description?: string;
   tags?: string[];
+  lang?: string;
   ogImage?: string;
   shellMode?: "default" | "compact" | "immersive";
   renderH1?: boolean;

@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 test("2026-02-22 pauses for Doppelkopf without dead ends", async ({ page }) => {
   await page.goto("/d/2026-02-22");
 
-  await expect(page).toHaveTitle("Sorry");
+  await expect(page).toHaveTitle("Sorry — taeglich");
   await expect(page.locator("h1")).toHaveCount(1);
   await expect(
     page.getByRole("heading", {

@@ -1,5 +1,11 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import {
+  SITE_NAME,
+  SITE_URL,
+  WEBSITE_ID,
+  toCanonicalUrl,
+} from "../../lib/site";
 
 import type { DayMeta } from "../../types";
 
@@ -41,16 +47,56 @@ if (!ArtifactLoader) {
 
 const { default: Artifact } = (await ArtifactLoader()) as any;
 
-const canonicalURL = new URL(`/d/${date}`, Astro.site);
+const title = meta.title || `Artifact ${date}`;
+const canonicalURL = toCanonicalUrl(`/d/${date}/`, Astro.site);
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CreativeWork",
+      name: title,
+      ...(meta.description ? { description: meta.description } : {}),
+      url: canonicalURL.href,
+      datePublished: date,
+      inLanguage: meta.lang ?? "en",
+      isPartOf: { "@id": WEBSITE_ID },
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: SITE_NAME,
+          item: `${SITE_URL}/`,
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "Archive",
+          item: `${SITE_URL}/archive/`,
+        },
+        {
+          "@type": "ListItem",
+          position: 3,
+          name: title,
+          item: canonicalURL.href,
+        },
+      ],
+    },
+  ],
+};
 ---
 
 <BaseLayout
-  title={meta.title || `Artifact ${date}`}
+  title={title}
   description={meta.description}
   image={meta.ogImage}
   canonicalURL={canonicalURL}
   shellMode={meta.shellMode}
   renderH1={meta.renderH1}
+  jsonLd={structuredData}
 >
   <Artifact />
 </BaseLayout>

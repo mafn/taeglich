@@ -1,24 +1,48 @@
 // @ts-check
+import fs from "node:fs";
+import path from "node:path";
 import { defineConfig, envField } from "astro/config";
 import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
 
+function isDraftDay(date: string): boolean {
+  const metaPath = path.join(process.cwd(), "src", "days", date, "meta.ts");
+  if (!fs.existsSync(metaPath)) return false;
+  return /\bdraft\s*:\s*true\b/.test(fs.readFileSync(metaPath, "utf8"));
+}
+
 // https://astro.build/config
 export default defineConfig({
   site: "https://taegli.ch",
+  build: {
+    inlineStylesheets: "auto",
+  },
   redirects: {
-    "/status": "/d/2026-02-09",
-    "/valentine": "/d/2026-02-14",
+    "/status": "/d/2026-02-09/",
+    "/valentine": "/d/2026-02-14/",
   },
   integrations: [
     sitemap({
-      filter: (page) =>
-        page !== "https://taegli.ch/" &&
-        page !== "https://taegli.ch/today/" &&
-        page !== "https://taegli.ch/404/" &&
-        page !== "https://taegli.ch/imprint/" &&
-        page !== "https://taegli.ch/privacy/" &&
-        page !== "https://taegli.ch/acknowledgements/",
+      filter: (page) => {
+        if (
+          page === "https://taegli.ch/today/" ||
+          page === "https://taegli.ch/404/" ||
+          page === "https://taegli.ch/imprint/" ||
+          page === "https://taegli.ch/privacy/" ||
+          page === "https://taegli.ch/acknowledgements/"
+        ) {
+          return false;
+        }
+        const dayMatch = page.match(/\/d\/(\d{4}-\d{2}-\d{2})\/$/);
+        if (dayMatch) {
+          const date = dayMatch[1];
+          if (isDraftDay(date)) return false;
+          const now = new Date();
+          const todayStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+          return date <= todayStr;
+        }
+        return true;
+      },
     }),
   ],
   env: {

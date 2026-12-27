@@ -6,4 +6,5 @@ export default defineDay({
     "A one-button run where every outcome is a loss: hazards, collapse, or the bed at the finish line.",
   tags: ["game", "runner", "jump", "exhaustion", "night"],
   shellMode: "immersive",
+  renderH1: false,
 });

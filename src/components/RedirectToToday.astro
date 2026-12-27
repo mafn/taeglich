@@ -1,19 +1,10 @@
 ---
-import type { DayMeta } from "../types";
+import { getReleasedDays, getShippedDays } from "../lib/days";
 
-const metas = import.meta.glob("../days/*/meta.ts", { eager: true });
-
-const days = Object.keys(metas)
-  .map((path) => {
-    const date = path.split("/").at(-2)!;
-    const metaModule = metas[path] as { default: DayMeta };
-    return { date, ...metaModule.default };
-  })
-  .filter((day) => !day.draft)
-  .sort((a, b) => b.date.localeCompare(a.date));
-
-const availableDates = days.map((d) => d.date);
-const latestDay = days[0]?.date;
+const shipped = getShippedDays();
+const released = getReleasedDays();
+const availableDates = shipped.map((d) => d.date);
+const latestReleasedDay = released[0]?.date;
 ---
 
 <div class="mx-auto max-w-2xl px-4 py-12">
@@ -26,12 +17,12 @@ const latestDay = days[0]?.date;
     </p>
     <p class="mt-2">
       {
-        latestDay ? (
-          <a class="underline" href={`/d/${latestDay}`}>
+        latestReleasedDay ? (
+          <a class="underline" href={`/d/${latestReleasedDay}/`}>
             Go to latest day
           </a>
         ) : (
-          <a class="underline" href="/archive">
+          <a class="underline" href="/archive/">
             Go to archive
           </a>
         )
@@ -40,7 +31,7 @@ const latestDay = days[0]?.date;
   </noscript>
 </div>
 
-<script is:inline define:vars={{ availableDates, latestDay }}>
+<script is:inline define:vars={{ availableDates }}>
   function pad2(n) {
     return String(n).padStart(2, "0");
   }
@@ -51,14 +42,12 @@ const latestDay = days[0]?.date;
   }
 
   const today = getLocalYYYYMMDD();
-  const hasToday =
-    Array.isArray(availableDates) && availableDates.includes(today);
+  // availableDates is sorted newest-first; pick the newest shipped day <= local today.
+  const match = Array.isArray(availableDates)
+    ? availableDates.find((date) => date <= today)
+    : undefined;
 
-  const target = hasToday
-    ? `/d/${today}`
-    : latestDay
-      ? `/d/${latestDay}`
-      : "/archive";
+  const target = match ? `/d/${match}/` : "/archive/";
 
   // Use replace to keep history clean
   window.location.replace(target);

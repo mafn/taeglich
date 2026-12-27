@@ -1,10 +1,15 @@
 ---
+interface Props {
+  headingLevel?: "h1" | "h2";
+}
 
+const { headingLevel = "h1" } = Astro.props;
+const Heading = headingLevel;
 ---
 
 <section class="tournament-mode" aria-labelledby="tournament-title">
   <header class="doko__header">
-    <h1 id="tournament-title" class="doko__title">TABLE 16</h1>
+    <Heading id="tournament-title" class="doko__title">TABLE 16</Heading>
   </header>
 
   <p class="doko__status js-status" aria-live="polite">Loading...</p>

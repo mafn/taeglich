@@ -6,4 +6,5 @@ export default defineDay({
     "A status board that degrades every Monday, then publishes a sanitized postmortem.",
   tags: ["monday", "incident", "status", "corporate", "cynical"],
   shellMode: "default",
+  renderH1: false,
 });

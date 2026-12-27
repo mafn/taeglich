@@ -1,30 +1,57 @@
 ---
 import "../styles/global.css";
 import SiteLinks from "../components/SiteLinks.astro";
+import {
+  DEFAULT_OG_IMAGE,
+  DEFAULT_OG_IMAGE_ALT,
+  SITE_DESCRIPTION,
+  SITE_NAME,
+  formatTitle,
+  toCanonicalUrl,
+} from "../lib/site";
 
 interface Props {
   title?: string;
   description?: string;
   image?: string;
+  imageAlt?: string;
   canonicalURL?: string | URL;
   renderH1?: boolean;
   noindex?: boolean;
   shellMode?: "default" | "compact" | "immersive";
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
 }
 
 const {
-  title = "taeglich",
-  description = "Daily digital artifacts.",
-  image = "/favicon.svg",
+  title = SITE_NAME,
+  description = SITE_DESCRIPTION,
+  image = DEFAULT_OG_IMAGE,
+  imageAlt = DEFAULT_OG_IMAGE_ALT,
   canonicalURL: propCanonicalURL,
   renderH1 = true,
   noindex = false,
   shellMode = "default",
+  jsonLd,
 } = Astro.props;
 
-const canonicalURL =
-  propCanonicalURL ||
-  (Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefined);
+const pageTitle = formatTitle(title);
+
+const canonicalURL = noindex
+  ? undefined
+  : propCanonicalURL
+    ? new URL(
+        propCanonicalURL instanceof URL
+          ? propCanonicalURL.href
+          : propCanonicalURL,
+        Astro.site,
+      )
+    : Astro.site
+      ? toCanonicalUrl(Astro.url.pathname, Astro.site)
+      : undefined;
+
+const ogUrl = canonicalURL ?? Astro.url;
+const ogImageUrl = new URL(image, Astro.site ?? Astro.url);
+const isDefaultOgImage = image === DEFAULT_OG_IMAGE;
 
 // Normalize to no trailing slash (except "/") so CSS can target reliably.
 const dataPath =
@@ -47,6 +74,12 @@ const mainClass =
     <meta name="viewport" content="width=device-width" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title={SITE_NAME}
+      href="/rss.xml"
+    />
     <meta name="generator" content={Astro.generator} />
 
     {
@@ -56,26 +89,46 @@ const mainClass =
     }
 
     <!-- Canonical URL -->
-    {canonicalURL && <link rel="canonical" href={canonicalURL} />}
+    {canonicalURL && <link rel="canonical" href={canonicalURL.href} />}
 
     <!-- Primary Meta Tags -->
-    <title>{title}</title>
-    <meta name="title" content={title} />
+    <title>{pageTitle}</title>
     <meta name="description" content={description} />
 
     <!-- Open Graph / Facebook -->
+    <meta property="og:site_name" content={SITE_NAME} />
+    <meta property="og:locale" content="en_US" />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content={Astro.url} />
-    <meta property="og:title" content={title} />
+    <meta property="og:url" content={ogUrl.href} />
+    <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content={new URL(image, Astro.url)} />
+    <meta property="og:image" content={ogImageUrl.href} />
+    <meta property="og:image:alt" content={imageAlt} />
+    {
+      isDefaultOgImage && (
+        <>
+          <meta property="og:image:width" content="1200" />
+          <meta property="og:image:height" content="630" />
+        </>
+      )
+    }
 
     <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:url" content={Astro.url} />
-    <meta property="twitter:title" content={title} />
-    <meta property="twitter:description" content={description} />
-    <meta property="twitter:image" content={new URL(image, Astro.url)} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl.href} />
+    <meta name="twitter:image:alt" content={imageAlt} />
+
+    {
+      jsonLd && (
+        <script
+          is:inline
+          type="application/ld+json"
+          set:html={JSON.stringify(jsonLd)}
+        />
+      )
+    }
 
     <style>
       :root {
@@ -118,17 +171,23 @@ const mainClass =
     <header
       class="hidden items-center justify-between border-b border-[color:var(--shell-border)] bg-[var(--shell-bg)] p-4 backdrop-blur sm:flex"
     >
-      <nav>
+      <nav aria-label="Home">
         <a
-          href="/today"
+          href="/"
           class="font-mono text-sm font-bold text-[var(--shell-text)] hover:underline"
         >
           taeglich
         </a>
       </nav>
-      <nav>
+      <nav aria-label="Primary" class="flex items-center gap-4">
         <a
-          href="/archive"
+          href="/today/"
+          class="font-mono text-sm text-[var(--shell-link)] hover:text-[var(--shell-link-hover)] hover:underline"
+        >
+          [ today ]
+        </a>
+        <a
+          href="/archive/"
           class="font-mono text-sm text-[var(--shell-link)] hover:text-[var(--shell-link-hover)] hover:underline"
         >
           [ history ]

@@ -5,4 +5,5 @@ export default defineDay({
   description:
     "Match the incident signal to the calm response. A quiet matching game.",
   tags: ["game", "matching", "devops", "calm", "minimal"],
+  renderH1: false,
 });
