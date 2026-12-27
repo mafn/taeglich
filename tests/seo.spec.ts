@@ -144,17 +144,29 @@ test.describe("SEO & discovery hygiene", () => {
     await context.close();
   });
 
-  test("/today/ resolves matching shipped date and falls back to latest released day", async ({
+  test("/today/ resolves newest shipped day <= local date and falls back to /archive/", async ({
     page,
   }) => {
-    const targetDay = releasedSlugs.at(-1)!;
-    await page.clock.setFixedTime(new Date(`${targetDay}T12:00:00Z`));
+    const firstDay = releasedSlugs.at(-1)!;
+    // Exact date match
+    await page.clock.setFixedTime(new Date(`${firstDay}T12:00:00Z`));
     await page.goto("/today/");
-    await expect(page).toHaveURL(new RegExp(`/d/${targetDay}/?$`));
+    await expect(page).toHaveURL(new RegExp(`/d/${firstDay}/?$`));
 
+    // Gap day after a shipped artifact (2026-02-12 falls between 2026-02-11 and 2026-02-14)
+    await page.clock.setFixedTime(new Date("2026-02-12T12:00:00Z"));
+    await page.goto("/today/");
+    await expect(page).toHaveURL(/\/d\/2026-02-11\/?$/);
+
+    // Date after all shipped artifacts falls back to newest shipped day
     await page.clock.setFixedTime(new Date("2099-01-01T12:00:00Z"));
     await page.goto("/today/");
     await expect(page).toHaveURL(new RegExp(`/d/${releasedSlugs[0]}/?$`));
+
+    // Date before any shipped artifact falls back to /archive/ (never exposes future day)
+    await page.clock.setFixedTime(new Date("2025-01-01T12:00:00Z"));
+    await page.goto("/today/");
+    await expect(page).toHaveURL(/\/archive\/?$/);
   });
 
   test("discovery endpoints (robots.txt, sitemap, rss.xml) match released artifacts", async ({

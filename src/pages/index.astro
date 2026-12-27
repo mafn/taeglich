@@ -27,23 +27,11 @@ const structuredData = {
 >
   <div class="mx-auto flex max-w-xl flex-col px-4 py-14 sm:py-20">
     <header class="mb-12">
-      <div
-        class="mb-6 flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-gray-500"
+      <p
+        class="mb-4 font-mono text-xs tracking-[0.2em] text-gray-500 uppercase"
       >
-        <span>taegli.ch</span>
-        <nav aria-label="Quick links" class="flex items-center gap-3">
-          <a href="/today/" class="hover:text-gray-900 hover:underline">today</a
-          >
-          <span aria-hidden="true">·</span>
-          <a href="/archive/" class="hover:text-gray-900 hover:underline"
-            >archive</a
-          >
-          <span aria-hidden="true">·</span>
-          <a href="/doppelkopf/" class="hover:text-gray-900 hover:underline"
-            >doppelkopf</a
-          >
-        </nav>
-      </div>
+        taegli.ch
+      </p>
 
       <h1
         class="text-3xl font-semibold tracking-tight text-gray-900 sm:text-4xl"
@@ -111,8 +99,10 @@ const structuredData = {
       aria-label="More"
       class="mt-8 flex flex-wrap items-center gap-x-3 gap-y-2 font-mono text-xs text-gray-600"
     >
+      <a href="/today/" class="hover:text-gray-900 hover:underline">Today</a>
+      <span aria-hidden="true">·</span>
       <a href="/archive/" class="hover:text-gray-900 hover:underline">
-        Previous days ({days.length})
+        Archive ({days.length})
       </a>
       <span aria-hidden="true">·</span>
       <a href="/doppelkopf/" class="hover:text-gray-900 hover:underline">

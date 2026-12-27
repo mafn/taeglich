@@ -1,7 +1,15 @@
 // @ts-check
+import fs from "node:fs";
+import path from "node:path";
 import { defineConfig, envField } from "astro/config";
 import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
+
+function isDraftDay(date: string): boolean {
+  const metaPath = path.join(process.cwd(), "src", "days", date, "meta.ts");
+  if (!fs.existsSync(metaPath)) return false;
+  return /\bdraft\s*:\s*true\b/.test(fs.readFileSync(metaPath, "utf8"));
+}
 
 // https://astro.build/config
 export default defineConfig({
@@ -27,9 +35,11 @@ export default defineConfig({
         }
         const dayMatch = page.match(/\/d\/(\d{4}-\d{2}-\d{2})\/$/);
         if (dayMatch) {
+          const date = dayMatch[1];
+          if (isDraftDay(date)) return false;
           const now = new Date();
           const todayStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
-          return dayMatch[1] <= todayStr;
+          return date <= todayStr;
         }
         return true;
       },
