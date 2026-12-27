@@ -6,4 +6,5 @@ export default defineDay({
     "In case of lack of motivation: break glass and call it a night.",
   tags: ["daily", "curated", "sleep", "interaction"],
   shellMode: "default",
+  renderH1: false,
 });

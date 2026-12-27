@@ -5,13 +5,16 @@ interface Props {
   rulesetKind?: "standard" | "oblivious";
   title?: string;
   showLinks?: boolean;
+  headingLevel?: "h1" | "h2";
 }
 
 const {
   title = "Doppelkopf",
   showLinks = true,
   rulesetKind = "standard",
+  headingLevel = "h1",
 } = Astro.props;
+const Heading = headingLevel;
 ---
 
 <section
@@ -19,7 +22,7 @@ const {
   aria-labelledby="classic-title"
   data-ruleset={rulesetKind}
 >
-  <h1 id="classic-title" class="sr-only">{title}</h1>
+  <Heading id="classic-title" class="sr-only">{title}</Heading>
 
   <p class="classic-status js-status" aria-live="polite">Loading...</p>
   <p class="js-sr-action sr-only" aria-live="polite"></p>

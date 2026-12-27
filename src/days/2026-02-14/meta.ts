@@ -5,4 +5,5 @@ export default defineDay({
   description: "A classic question with a slightly persistent interface.",
   tags: ["interactive", "valentine", "toy", "chaos"],
   shellMode: "compact",
+  renderH1: false,
 });

@@ -4,20 +4,33 @@ import Tournament from "../components/doppelkopf/modes/Tournament.astro";
 import Classic from "../components/doppelkopf/modes/Classic.astro";
 import Oblivious from "../components/doppelkopf/modes/Oblivious.astro";
 import SiteLinks from "../components/SiteLinks.astro";
+import {
+  DEFAULT_OG_IMAGE,
+  SITE_URL,
+  WEBSITE_ID,
+  getAuthorEntity,
+  toCanonicalUrl,
+} from "../lib/site";
 
 const seoTitle = "Täglich Doppelkopf — Your Daily Dose of Online Doko";
 const seoDescription =
   "Play your daily dose of Doppelkopf online for free. Challenge smart bots in Classic, Tournament, or Oblivious modes. No registration, just Doko.";
+const canonicalURL = toCanonicalUrl("/doppelkopf/", Astro.site);
 
 const structuredData = {
   "@context": "https://schema.org",
   "@type": ["VideoGame", "SoftwareApplication"],
   name: "Täglich Doppelkopf",
   description: seoDescription,
+  url: canonicalURL.href,
+  image: `${SITE_URL}${DEFAULT_OG_IMAGE}`,
+  inLanguage: ["en", "de"],
   applicationCategory: "GameApplication",
   operatingSystem: "Web Browser",
   genre: "Card Game",
   playMode: "SinglePlayer",
+  isPartOf: { "@id": WEBSITE_ID },
+  author: getAuthorEntity(),
   offers: {
     "@type": "Offer",
     price: "0",
@@ -29,16 +42,11 @@ const structuredData = {
 <BaseLayout
   title={seoTitle}
   description={seoDescription}
+  canonicalURL={canonicalURL}
   renderH1={false}
   shellMode="immersive"
+  jsonLd={structuredData}
 >
-  <script
-    is:inline
-    type="application/ld+json"
-    set:html={JSON.stringify(structuredData)}
-    slot="head"
-  />
-
   <section class="dkhub" aria-labelledby="dkhub-title">
     <div id="intro" class="dkhub__intro">
       <header class="dkhub__header">
@@ -51,7 +59,7 @@ const structuredData = {
           <p>
             <strong>Note:</strong> This hub evolves with new features and better bots.
             <br />
-            Daily artifacts in the <a href="/archive">archive</a> remain frozen in
+            Daily artifacts in the <a href="/archive/">archive</a> remain frozen in
             time.
           </p>
         </div>
@@ -165,7 +173,7 @@ const structuredData = {
         <Oblivious showLinks={false} />
       </div>
       <div id="mode-classic" class="game-mode-wrapper dkhub__mode--hidden">
-        <Classic rulesetKind="standard" showLinks={false} />
+        <Classic rulesetKind="standard" showLinks={false} headingLevel="h2" />
       </div>
       <div id="mode-tournament" class="game-mode-wrapper dkhub__mode--hidden">
         <Tournament />
