@@ -6,14 +6,21 @@ import tailwindcss from "@tailwindcss/vite";
 // https://astro.build/config
 export default defineConfig({
   site: "https://taegli.ch",
+  build: {
+    inlineStylesheets: "auto",
+  },
   redirects: {
-    "/status": "/d/2026-02-09",
-    "/valentine": "/d/2026-02-14",
+    "/status": "/d/2026-02-09/",
+    "/valentine": "/d/2026-02-14/",
   },
   integrations: [
     sitemap({
+      customPages: [
+        "https://taegli.ch/doppelkopf/classic/",
+        "https://taegli.ch/doppelkopf/tournament/",
+        "https://taegli.ch/doppelkopf/oblivious/",
+      ],
       filter: (page) =>
-        page !== "https://taegli.ch/" &&
         page !== "https://taegli.ch/today/" &&
         page !== "https://taegli.ch/404/" &&
         page !== "https://taegli.ch/imprint/" &&

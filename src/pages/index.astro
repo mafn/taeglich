@@ -1,83 +1,246 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import type { DayMeta } from "../types";
+import { getPublishedDays } from "../lib/days";
+import {
+  SITE_DESCRIPTION,
+  SITE_NAME,
+  getAuthorEntity,
+  getWebsiteEntity,
+  toCanonicalUrl,
+} from "../lib/site";
 
-// 1. Find all days
-const metas = import.meta.glob("../days/*/meta.ts", { eager: true });
-const artifacts = import.meta.glob("../days/*/Artifact.astro");
+const days = getPublishedDays();
+const latestDay = days[0];
 
-const days = Object.keys(metas)
-  .map((path) => {
-    const date = path.split("/").at(-2)!;
-    const metaModule = metas[path] as { default: DayMeta };
-    return {
-      date,
-      ...metaModule.default,
-    };
-  })
-  .filter((day) => artifacts[`../days/${day.date}/Artifact.astro`])
-  .filter((day) => !day.draft)
-  .sort((a, b) => b.date.localeCompare(a.date));
-
-const availableDates = days.map((d) => d.date);
-
-// 2. Determine "featured" day (today or latest non-future)
-const now = new Date();
-const todayStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
-
-// Find the latest day that is NOT in the future relative to build time
-const featuredDay = days.find((d) => d.date <= todayStr) || days[0];
-
-if (!featuredDay) {
+if (!latestDay) {
   throw new Error("No published days found!");
 }
 
-// 3. Load the featured artifact
-const artifactPath = `../days/${featuredDay.date}/Artifact.astro`;
-const ArtifactLoader = artifacts[artifactPath];
+const recentDays = days.slice(1, 7);
+const canonicalURL = toCanonicalUrl("/", Astro.site);
 
-if (!ArtifactLoader) {
-  throw new Error(`Missing Artifact.astro for date: ${featuredDay.date}`);
-}
-
-const { default: Artifact } = (await ArtifactLoader()) as { default: any };
-
-// 4. Construct canonical URL for the specific day
-const canonicalURL = Astro.site
-  ? new URL(`/d/${featuredDay.date}`, Astro.site)
-  : undefined;
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [getWebsiteEntity(), getAuthorEntity()],
+};
 ---
 
 <BaseLayout
-  title={featuredDay.title}
-  description={featuredDay.description}
-  image={featuredDay.ogImage}
+  title={`${SITE_NAME} — Daily Digital Artifacts`}
+  description={SITE_DESCRIPTION}
   canonicalURL={canonicalURL}
+  renderH1={false}
+  jsonLd={structuredData}
 >
-  <Artifact />
+  <div class="mx-auto max-w-3xl px-4 py-12 sm:py-16">
+    <header class="mb-12">
+      <p
+        class="mb-3 font-mono text-xs tracking-[0.28em] text-gray-500 uppercase"
+      >
+        taegli.ch
+      </p>
+      <h1 class="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
+        One finished digital artifact, one day at a time.
+      </h1>
+      <p
+        class="mt-4 max-w-2xl text-base leading-relaxed text-gray-600 sm:text-lg"
+      >
+        taeglich is a personal practice of shipping small, self-contained web
+        pieces — browser games, puzzles, terminal toys, and quiet experiments.
+        Each artifact belongs to a date and stays frozen once shipped.
+      </p>
+    </header>
 
-  <script
-    is:inline
-    define:vars={{ availableDates, currentDay: featuredDay.date }}
-  >
-    function pad2(n) {
-      return String(n).padStart(2, "0");
-    }
+    <section aria-labelledby="latest-heading" class="mb-10">
+      <div
+        class="rounded-2xl border border-gray-200 bg-white p-6 shadow-xs sm:p-8"
+      >
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <p
+            id="latest-heading"
+            class="font-mono text-xs font-semibold tracking-widest text-gray-500 uppercase"
+          >
+            Latest Artifact
+          </p>
+          <time
+            datetime={latestDay.date}
+            class="font-mono text-xs text-gray-500"
+          >
+            {latestDay.date}
+          </time>
+        </div>
 
-    function getLocalYYYYMMDD() {
-      const d = new Date();
-      return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
-    }
+        <h2 class="mt-3 text-2xl font-semibold tracking-tight text-gray-900">
+          <a
+            href={`/d/${latestDay.date}/`}
+            class="hover:underline focus-visible:underline"
+          >
+            {latestDay.title}
+          </a>
+        </h2>
 
-    const today = getLocalYYYYMMDD();
-    // If the user's local "today" has an artifact, and it's NOT the one we rendered,
-    // redirect them to their actual today.
-    if (
-      today !== currentDay &&
-      Array.isArray(availableDates) &&
-      availableDates.includes(today)
-    ) {
-      window.location.replace(`/d/${today}`);
-    }
-  </script>
+        {
+          latestDay.description && (
+            <p class="mt-2 text-base leading-relaxed text-gray-600">
+              {latestDay.description}
+            </p>
+          )
+        }
+
+        {
+          latestDay.tags && latestDay.tags.length > 0 && (
+            <ul
+              class="mt-4 flex flex-wrap gap-2"
+              aria-label="Latest artifact tags"
+            >
+              {latestDay.tags.map((tag) => (
+                <li class="rounded-full border border-gray-200 px-2.5 py-0.5 font-mono text-xs text-gray-600">
+                  {tag}
+                </li>
+              ))}
+            </ul>
+          )
+        }
+
+        <div class="mt-6 flex flex-wrap items-center gap-3">
+          <a
+            href={`/d/${latestDay.date}/`}
+            class="inline-flex items-center rounded-lg bg-gray-900 px-4 py-2 font-mono text-sm font-semibold text-white transition-colors hover:bg-gray-800"
+          >
+            Open latest artifact →
+          </a>
+          <a
+            href="/today/"
+            class="inline-flex items-center rounded-lg border border-gray-200 px-3.5 py-2 font-mono text-sm text-gray-700 transition-colors hover:border-gray-900 hover:text-gray-900"
+          >
+            Jump to /today
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section
+      aria-labelledby="doppelkopf-heading"
+      class="mb-12 rounded-2xl border border-gray-200 bg-gray-50/70 p-6 sm:p-7"
+    >
+      <div class="flex flex-wrap items-baseline justify-between gap-2">
+        <p
+          class="font-mono text-xs font-semibold tracking-widest text-gray-500 uppercase"
+        >
+          Evolving Side Project
+        </p>
+        <span class="font-mono text-xs text-gray-500">local-only · free</span>
+      </div>
+      <h2
+        id="doppelkopf-heading"
+        class="mt-2 text-xl font-semibold tracking-tight text-gray-900"
+      >
+        <a href="/doppelkopf/" class="hover:underline">Täglich Doppelkopf</a>
+      </h2>
+      <p class="mt-2 text-sm leading-relaxed text-gray-600 sm:text-base">
+        Unlike the frozen daily archive, the Doppelkopf hub keeps evolving: play
+        German Doppelkopf against bots in your browser with Classic, Tournament,
+        or Oblivious tables — no accounts, no tracking.
+      </p>
+      <div
+        class="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-xs"
+      >
+        <a
+          href="/doppelkopf/"
+          class="font-semibold text-gray-900 underline underline-offset-4 hover:text-gray-600"
+        >
+          Open Doppelkopf hub →
+        </a>
+        <a
+          href="/doppelkopf/classic/"
+          class="text-gray-700 underline underline-offset-4 hover:text-gray-900"
+        >
+          Classic
+        </a>
+        <a
+          href="/doppelkopf/tournament/"
+          class="text-gray-700 underline underline-offset-4 hover:text-gray-900"
+        >
+          Tournament
+        </a>
+        <a
+          href="/doppelkopf/oblivious/"
+          class="text-gray-700 underline underline-offset-4 hover:text-gray-900"
+        >
+          Oblivious
+        </a>
+      </div>
+    </section>
+
+    <section
+      aria-labelledby="recent-heading"
+      class="border-t border-gray-100 pt-10"
+    >
+      <div class="mb-6 flex items-baseline justify-between gap-4">
+        <h2
+          id="recent-heading"
+          class="font-mono text-xs font-semibold tracking-widest text-gray-500 uppercase"
+        >
+          Recent Artifacts
+        </h2>
+        <a
+          href="/archive/"
+          class="font-mono text-xs text-gray-700 underline underline-offset-4 hover:text-gray-900"
+        >
+          All {days.length} artifacts →
+        </a>
+      </div>
+
+      <ul class="space-y-5">
+        {
+          recentDays.map((day) => (
+            <li>
+              <a
+                href={`/d/${day.date}/`}
+                class="group block border-l-2 border-gray-100 pl-4 transition-colors hover:border-gray-900"
+              >
+                <time
+                  datetime={day.date}
+                  class="font-mono text-xs text-gray-500"
+                >
+                  {day.date}
+                </time>
+                <h3 class="text-base font-medium text-gray-900 group-hover:underline">
+                  {day.title}
+                </h3>
+                {day.description && (
+                  <p class="mt-0.5 text-sm text-gray-600">{day.description}</p>
+                )}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+
+      <div
+        class="mt-8 flex flex-wrap items-center gap-4 border-t border-gray-100 pt-6 font-mono text-xs text-gray-600"
+      >
+        <a
+          href="/archive/"
+          class="text-gray-900 underline underline-offset-4 hover:text-gray-600"
+        >
+          Browse full archive
+        </a>
+        <span aria-hidden="true">•</span>
+        <a
+          href="/about/"
+          class="text-gray-900 underline underline-offset-4 hover:text-gray-600"
+        >
+          About taeglich
+        </a>
+        <span aria-hidden="true">•</span>
+        <a
+          href="/rss.xml"
+          class="text-gray-900 underline underline-offset-4 hover:text-gray-600"
+        >
+          RSS feed
+        </a>
+      </div>
+    </section>
+  </div>
 </BaseLayout>

@@ -1,17 +1,7 @@
 ---
-import type { DayMeta } from "../types";
+import { getPublishedDays } from "../lib/days";
 
-const metas = import.meta.glob("../days/*/meta.ts", { eager: true });
-
-const days = Object.keys(metas)
-  .map((path) => {
-    const date = path.split("/").at(-2)!;
-    const metaModule = metas[path] as { default: DayMeta };
-    return { date, ...metaModule.default };
-  })
-  .filter((day) => !day.draft)
-  .sort((a, b) => b.date.localeCompare(a.date));
-
+const days = getPublishedDays();
 const availableDates = days.map((d) => d.date);
 const latestDay = days[0]?.date;
 ---
@@ -27,11 +17,11 @@ const latestDay = days[0]?.date;
     <p class="mt-2">
       {
         latestDay ? (
-          <a class="underline" href={`/d/${latestDay}`}>
+          <a class="underline" href={`/d/${latestDay}/`}>
             Go to latest day
           </a>
         ) : (
-          <a class="underline" href="/archive">
+          <a class="underline" href="/archive/">
             Go to archive
           </a>
         )
@@ -55,10 +45,10 @@ const latestDay = days[0]?.date;
     Array.isArray(availableDates) && availableDates.includes(today);
 
   const target = hasToday
-    ? `/d/${today}`
+    ? `/d/${today}/`
     : latestDay
-      ? `/d/${latestDay}`
-      : "/archive";
+      ? `/d/${latestDay}/`
+      : "/archive/";
 
   // Use replace to keep history clean
   window.location.replace(target);
