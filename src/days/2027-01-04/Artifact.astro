@@ -1,0 +1,388 @@
+---
+const floors = [6, 5, 4, 3, 2, 1];
+const windows = [1, 2, 3, 4, 5];
+const occupied = new Set(["5-2", "3-5", "1-3"]);
+---
+
+<section class="estate" lang="de" aria-labelledby="office-title">
+  <h1 class="sr-only" id="office-title">Feierabend</h1>
+  <div class="scene">
+    <div class="building">
+      <div class="windows" role="group" aria-label="Bürofenster">
+        {
+          floors.flatMap((floor) =>
+            windows.map((position) => (
+              <button
+                type="button"
+                class="office-window"
+                aria-label={`Licht, Etage ${floor}, Fenster ${position}`}
+                aria-pressed="true"
+              >
+                <span class="glass" aria-hidden="true">
+                  {occupied.has(`${floor}-${position}`) && (
+                    <span class="silhouette" />
+                  )}
+                </span>
+              </button>
+            )),
+          )
+        }
+      </div>
+      <div class="entrance" aria-hidden="true">
+        <div class="doors"></div>
+      </div>
+    </div>
+
+    <div class="pavement" aria-hidden="true"></div>
+    <div class="parking" aria-hidden="true"></div>
+    <p class="closing" role="status"></p>
+  </div>
+</section>
+
+<script>
+  const completedKey = "taeglich:completed:2027-01-04";
+  const scene = document.querySelector<HTMLElement>(".estate");
+  const lights = Array.from(
+    scene?.querySelectorAll<HTMLButtonElement>(".office-window") ?? [],
+  );
+  const closing = scene?.querySelector<HTMLElement>(".closing");
+
+  if (closing && lights.length) {
+    // At most three windows come back on, at points early enough to leave the finish quiet.
+    const relightAfter = new Set([5, 12, 19]);
+    const darkWindows = new Set<HTMLButtonElement>();
+    const pendingRelights = new Set<number>();
+    let switchOffs = 0;
+    let finished = false;
+
+    for (const light of lights) {
+      light.addEventListener("click", () => {
+        if (finished || darkWindows.has(light)) return;
+
+        darkWindows.add(light);
+        light.setAttribute("aria-pressed", "false");
+        switchOffs += 1;
+
+        if (darkWindows.size === lights.length) {
+          finished = true;
+          for (const timer of pendingRelights) window.clearTimeout(timer);
+          pendingRelights.clear();
+          try {
+            window.localStorage.setItem(completedKey, "1");
+          } catch {
+            // The ending still plays when storage is unavailable.
+          }
+          window.setTimeout(() => {
+            closing.textContent = "Bis morgen.";
+          }, 550);
+          return;
+        }
+
+        if (relightAfter.has(switchOffs)) {
+          const timer = window.setTimeout(() => {
+            pendingRelights.delete(timer);
+            const earlierWindow = [...darkWindows].find(
+              (candidate) => candidate !== light,
+            );
+            if (!earlierWindow) return;
+            darkWindows.delete(earlierWindow);
+            earlierWindow.setAttribute("aria-pressed", "true");
+          }, 700);
+          pendingRelights.add(timer);
+        }
+      });
+    }
+  }
+</script>
+
+<style>
+  .estate {
+    display: grid;
+    min-height: 100svh;
+    place-items: center;
+    overflow: hidden;
+    background: linear-gradient(
+      180deg,
+      #303945 0%,
+      #555e68 44%,
+      #777c7d 74%,
+      #555e61
+    );
+    color: #e8e4d7;
+    font-family: var(--font-mono, monospace);
+  }
+
+  .scene {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    justify-items: center;
+    width: min(100%, 38rem);
+    padding: clamp(2.5rem, 8vh, 5rem) 0 0;
+  }
+
+  .building {
+    position: relative;
+    width: calc(100% - clamp(1.8rem, 8vw, 6rem));
+    border-top: 7px solid #45494a;
+    border-inline: 5px solid #626667;
+    background:
+      repeating-linear-gradient(
+        90deg,
+        #ffffff08 0 1px,
+        transparent 1px 14px,
+        #21242719 14px 15px,
+        transparent 15px 26px
+      ),
+      linear-gradient(90deg, #747774, #87857c 18%, #7c7d76 82%, #696e6d);
+    box-shadow:
+      0 -3px #8a8b81,
+      5px -5px 0 -2px #4e5353,
+      8px 0 #515759,
+      0 10px 24px #20252b55;
+  }
+
+  .building::before {
+    position: absolute;
+    top: -19px;
+    left: 13%;
+    width: 14%;
+    height: 9px;
+    border-top: 2px solid #7d827e;
+    background: #50575a;
+    content: "";
+  }
+
+  .windows {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-auto-rows: clamp(44px, 7.2vh, 66px);
+    padding: 5px clamp(4px, 2vw, 15px) 0;
+  }
+
+  .office-window {
+    position: relative;
+    display: grid;
+    min-width: 0;
+    place-items: center;
+    border: 0;
+    border-bottom: 1px solid #41454580;
+    border-radius: 0;
+    background: transparent;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .office-window[aria-pressed="false"] {
+    cursor: default;
+  }
+
+  .office-window:focus-visible {
+    z-index: 1;
+    outline: 2px solid #fff4bd;
+    outline-offset: -2px;
+  }
+
+  .glass {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    width: 76%;
+    height: 61%;
+    border: 2px solid #474842;
+    border-bottom-width: 3px;
+    background:
+      linear-gradient(90deg, transparent 64%, #504c3f 64% 67%, transparent 67%),
+      linear-gradient(
+        #e9dcb0 0 12%,
+        #c9bc90 12% 64%,
+        #b4a57a 64% 88%,
+        #9f9370 88%
+      );
+    box-shadow:
+      0 2px #5e6057,
+      0 0 9px #ffe4a52f;
+  }
+
+  .office-window:nth-child(4n) .glass {
+    background:
+      linear-gradient(90deg, transparent 64%, #504c3f 64% 67%, transparent 67%),
+      repeating-linear-gradient(#a2a186 0 2px, #b9b798 2px 6px);
+  }
+
+  .office-window:nth-child(7n) .glass {
+    background:
+      linear-gradient(90deg, transparent 64%, #504c3f 64% 67%, transparent 67%),
+      linear-gradient(#f6e8bd 0 9%, #d7cdac 9% 69%, #b9ac86 69%);
+  }
+
+  .office-window[aria-pressed="false"] .glass {
+    background:
+      linear-gradient(90deg, transparent 64%, #535858 64% 67%, transparent 67%),
+      linear-gradient(156deg, #3f4a51 0 42%, #343f46 42% 72%, #303a41 72%);
+    box-shadow: 0 2px #5e6057;
+  }
+
+  .silhouette {
+    position: absolute;
+    bottom: 0;
+    left: 22%;
+    width: 38%;
+    height: 63%;
+    color: #605d4c;
+  }
+
+  .silhouette::before,
+  .silhouette::after {
+    position: absolute;
+    background: currentColor;
+    content: "";
+  }
+
+  .silhouette::before {
+    inset: 0;
+    clip-path: polygon(
+      36% 0,
+      66% 0,
+      66% 12%,
+      76% 12%,
+      76% 37%,
+      65% 37%,
+      65% 49%,
+      87% 49%,
+      87% 65%,
+      100% 65%,
+      100% 100%,
+      0 100%,
+      0 72%,
+      12% 72%,
+      12% 58%,
+      36% 58%,
+      36% 41%,
+      26% 41%,
+      26% 12%,
+      36% 12%
+    );
+  }
+
+  .silhouette::after {
+    right: -25%;
+    bottom: 20%;
+    width: 43%;
+    height: 65%;
+    clip-path: polygon(
+      69% 0,
+      100% 0,
+      100% 66%,
+      75% 66%,
+      75% 83%,
+      41% 83%,
+      41% 100%,
+      0 100%,
+      0 70%,
+      33% 70%,
+      33% 53%,
+      69% 53%
+    );
+    opacity: 0;
+  }
+
+  .office-window[aria-pressed="false"] .silhouette {
+    color: #a8a599;
+    opacity: 0;
+    animation: startled 480ms steps(1, end);
+  }
+
+  .office-window[aria-pressed="false"] .silhouette::after {
+    opacity: 1;
+  }
+
+  @keyframes startled {
+    0% {
+      opacity: 0.8;
+      transform: translate(-10%, -15%);
+    }
+
+    55% {
+      opacity: 0.55;
+      transform: translate(-16%, -7%);
+    }
+
+    85% {
+      opacity: 0.25;
+      transform: translate(-20%, 30%);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .office-window[aria-pressed="false"] .silhouette {
+      animation-name: startled-still;
+    }
+  }
+
+  @keyframes startled-still {
+    from {
+      opacity: 0.8;
+    }
+  }
+
+  .entrance {
+    display: grid;
+    height: clamp(2rem, 5vh, 3rem);
+    place-items: end center;
+    background: #545a59;
+    box-shadow: inset 0 2px #98978c;
+  }
+
+  .doors {
+    width: 17%;
+    height: 84%;
+    border: 3px solid #424745;
+    border-bottom: 0;
+    background:
+      linear-gradient(90deg, transparent 47%, #4b5353 47% 54%, transparent 54%),
+      linear-gradient(145deg, #657377 0 40%, #4b5a60 40% 75%, #455258 75%);
+    box-shadow: 0 -4px #373d40;
+  }
+
+  .pavement,
+  .parking {
+    position: absolute;
+    right: 50%;
+    z-index: -1;
+    width: 100vw;
+    transform: translateX(50%);
+  }
+
+  .pavement {
+    bottom: 4.5rem;
+    height: 3rem;
+    border-bottom: 4px solid #444d4f;
+    background: #697171;
+  }
+
+  .parking {
+    bottom: 0;
+    height: 4.5rem;
+    background:
+      linear-gradient(180deg, #30383f00, #2d343b 90%),
+      repeating-linear-gradient(
+        109deg,
+        transparent 0 82px,
+        #9297a24d 83px 86px,
+        transparent 87px 156px
+      ),
+      #4a535b;
+    box-shadow: 0 100vh 0 100vh #2d343b;
+  }
+
+  .closing {
+    display: grid;
+    min-height: 5.2rem;
+    margin: 0;
+    place-items: center;
+    color: #f0eee3;
+    font-size: 0.95rem;
+    letter-spacing: 0.08em;
+  }
+</style>
